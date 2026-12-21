@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book your stay at Dreamland. Send a booking inquiry and we'll help you plan your visit.">
+  <title>Bookings | Dreamland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f2a2e;
+      --muted: #5f6f75;
+      --sand: #f7f4ef;
+      --cream: #fbf9f6;
+      --sea: #2f7d7a;
+      --sea-dark: #1f5f5d;
+      --gold: #c9a86a;
+      --white: #ffffff;
+      --line: #e7e1d9;
+      --max: 1120px;
+      --radius: 10px;
+      --shadow: 0 10px 30px rgba(31, 42, 46, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(100% - 48px, var(--max));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(251, 249, 246, 0.95);
+      border-bottom: 1px solid rgba(231, 225, 217, 0.8);
+      backdrop-filter: blur(6px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--sea-dark);
+    }
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--sea-dark); }
+    .nav-links a.active { color: var(--sea-dark); font-weight: 600; }
+    .account-menu { position: relative; }
+    .account-toggle {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .account-toggle:hover { color: var(--sea-dark); }
+    .account-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 180px;
+      padding: 8px 0;
+      margin: 0;
+      list-style: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      z-index: 21;
+    }
+    .account-menu.open .account-dropdown { display: block; }
+    .account-dropdown a {
+      display: block;
+      padding: 9px 16px;
+      white-space: nowrap;
+    }
+    .account-dropdown a:hover { background: var(--sand); }
+    .cart-open-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .cart-open-button:hover { color: var(--sea-dark); }
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      margin-left: 4px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--sea);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31,42,46,0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .cart-overlay.open { background: rgba(31,42,46,0.42); visibility: visible; }
+    .cart-drawer {
+      width: min(460px, 94vw);
+      height: 100%;
+      overflow-y: auto;
+      padding: 28px;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31,42,46,0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .cart-overlay.open .cart-drawer { transform: translateX(0); }
+    .cart-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-drawer-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+    }
+    .cart-items { display: grid; gap: 14px; padding-top: 20px; }
+    .cart-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .cart-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .cart-item-header h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+    .cart-remove {
+      padding: 4px 8px;
+      border: 0;
+      background: none;
+      color: #a33b37;
+      font: inherit;
+      cursor: pointer;
+    }
+    .cart-detail { margin: 5px 0; color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+    .cart-pay-button { width: 100%; margin-top: 12px; }
+    .cart-pay-status { margin: 8px 0 0; color: var(--muted); font-size: 0.84rem; }
+    .cart-empty, .cart-status { color: var(--muted); }
+    .cart-sign-in-link { display: inline-block; margin-top: 12px; }
+    .credit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31, 42, 46, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .credit-overlay.open { background: rgba(31, 42, 46, 0.42); visibility: visible; }
+    .credit-drawer {
+      width: min(420px, 92vw);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31, 42, 46, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      padding: 28px;
+    }
+    .credit-overlay.open .credit-drawer { transform: translateX(0); }
+    .credit-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .credit-drawer-header h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; color: var(--ink); }
+    .credit-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    /* Profile Drawer */
+    .profile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31, 42, 46, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .profile-overlay.open {
+      background: rgba(31, 42, 46, 0.42);
+      visibility: visible;
+    }
+    .profile-drawer {
+      width: min(420px, 92vw);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31, 42, 46, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      padding: 28px;
+    }
+    .profile-overlay.open .profile-drawer { transform: translateX(0); }
+    .profile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .profile-drawer-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+    }
+    .profile-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+    .profile-section {
+      margin: 24px 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .profile-section h3 {
+      margin: 0 0 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+    .profile-field {
+      margin: 8px 0;
+      font-size: 0.95rem;
+    }
+    .profile-field label {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .profile-field span {
+      color: var(--ink);
+    }
+    .profile-user-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .profile-avatar {
+      flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--sea);
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-user-details h3 {
+      margin: 0 0 4px;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+    .profile-user-details p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .profile-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .profile-menu-item:hover {
+      background: var(--sand);
+      border-color: var(--sea);
+    }
+    .profile-menu-icon {
+      font-size: 1.3rem;
+    }
+    .profile-menu-text {
+      flex: 1;
+      text-align: left;
+    }
+    .profile-menu-arrow {
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+    .profile-actions {
+      margin-top: 24px;
+    }
+
+    /* Transactions Drawer */
+    .transactions-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31, 42, 46, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .transactions-overlay.open {
+      background: rgba(31, 42, 46, 0.42);
+      visibility: visible;
+    }
+    .transactions-drawer {
+      width: min(500px, 92vw);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31, 42, 46, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .transactions-overlay.open .transactions-drawer {
+      transform: translateX(0);
+    }
+    .transactions-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 1;
+    }
+    .transactions-drawer-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.5rem;
+    }
+    .transactions-close {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+    .transactions-list {
+      padding: 24px;
+    }
+    .transaction-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .transaction-item:last-child {
+      margin-bottom: 0;
+    }
+    .transaction-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .transaction-type {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .transaction-type.recharge {
+      color: #2d6a4f;
+    }
+    .transaction-type.buy {
+      color: #e76f51;
+    }
+    .transaction-type.refund {
+      color: #e9c46a;
+    }
+    .transaction-amount {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .transaction-amount.positive {
+      color: #2d6a4f;
+    }
+    .transaction-amount.negative {
+      color: #e76f51;
+    }
+    .transaction-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .transaction-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .transaction-detail label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.7;
+    }
+    .transaction-reference {
+      font-family: monospace;
+      background: var(--white);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+    .transaction-description {
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .transactions-empty {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--muted);
+    }
+    .transactions-empty p {
+      margin: 8px 0 0;
+    }
+
+    .credit-balance-card {
+      margin: 24px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--sea), var(--sea-dark));
+      color: var(--white);
+    }
+    .credit-balance-card span {
+      display: block;
+      font-size: 0.82rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .credit-balance-card strong {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+    }
+    .credit-topup-button { width: 100%; }
+    .credit-topup-options {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .credit-topup-options.open { display: grid; }
+    .credit-method {
+      position: relative;
+      overflow: hidden;
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .credit-topup-options.open .credit-method { animation: voucherEnter 0.42s cubic-bezier(.2,.75,.25,1) forwards; }
+    .credit-topup-options.open .credit-method:nth-child(2) { animation-delay: 0.06s; }
+    .credit-topup-options.open .credit-method:nth-child(3) { animation-delay: 0.12s; }
+    .credit-topup-options.open .credit-method:nth-child(4) { animation-delay: 0.18s; }
+    .credit-topup-options.open .credit-method:nth-child(5) { animation-delay: 0.24s; }
+    .credit-topup-options.open .credit-method:nth-child(6) { animation-delay: 0.30s; }
+    .credit-method::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.72) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+    }
+    .credit-method:hover { background: var(--white); transform: translateY(-4px) scale(1.015); box-shadow: 0 10px 22px rgba(31,42,46,0.12); }
+    .credit-method:hover::after { transform: translateX(120%); }
+    .credit-method.selected { border-color: var(--sea); box-shadow: 0 0 0 3px rgba(47,125,122,0.16), 0 10px 22px rgba(31,42,46,0.12); animation: voucherPulse 0.38s ease; }
+    .voucher-logo { display: inline-flex; align-items: center; justify-content: center; max-width: 116px; min-height: 44px; font-size: 1.08rem; line-height: 1; transition: transform 0.25s ease; }
+    .credit-method:hover .voucher-logo { transform: scale(1.06); }
+    .voucher-logo img { max-height: 44px; object-fit: contain; }
+    .brand-eazyload { background: linear-gradient(145deg,#fff8d8,#fff); }
+    .brand-eazyload .voucher-logo { color: #f28c00; font-family: Arial Black,Arial,sans-serif; letter-spacing: -1px; }
+    .brand-eazyload .voucher-logo span { color: #1f8f45; }
+    .brand-1foryou { background: linear-gradient(145deg,#fff1f1,#fff); }
+    .brand-1foryou .voucher-logo { color: #ec008c; font-family: Arial Black,Arial,sans-serif; letter-spacing: -0.5px; }
+    .brand-1foryou .voucher-logo span { color: #f58220; }
+    .brand-ott { background: linear-gradient(145deg,#fff7e8,#fff); }
+    .brand-bluvoucher { background: linear-gradient(145deg,#eaf6ff,#fff); }
+    .brand-bluvoucher .voucher-logo { color: #0084d6; font-family: Arial Black,Arial,sans-serif; }
+    .brand-bluvoucher .voucher-logo span { color: #84c441; }
+    .brand-kazang { background: linear-gradient(145deg,#e7f8f2,#fff); }
+    .brand-kazang .voucher-logo { color: #00a651; font-family: Arial Black,Arial,sans-serif; }
+    .brand-kazang .voucher-logo span { color: #ed1c24; }
+    .brand-zapper { background: linear-gradient(145deg,#edf8ff,#fff); }
+    .credit-pin-entry { margin-top: 20px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--cream); animation: pinEntryIn 0.25s ease both; }
+    .credit-pin-entry[hidden] { display: none; }
+    .credit-pin-entry h3 { margin: 0 0 12px; font-size: 1rem; color: var(--ink); }
+    .credit-pin-entry label { display: block; margin-bottom: 6px; font-size: 0.88rem; font-weight: 600; }
+    .credit-pin-entry input { width: 100%; padding: 11px 12px; border: 1px solid #d9d6cf; border-radius: 4px; font: inherit; background: var(--white); }
+    .credit-pin-entry input:focus { outline: 2px solid rgba(47,125,122,0.28); border-color: var(--sea); }
+    .credit-pin-submit { width: 100%; margin-top: 12px; }
+    .credit-pin-status { margin: 10px 0 0; color: var(--muted); font-size: 0.84rem; }
+    @keyframes pinEntryIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes voucherEnter { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes voucherPulse { 50% { transform: scale(1.035); } }
+
+    /* Payment Loader */
+    .loader {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      margin: 20px auto;
+    }
+
+    .loader::before,
+    .loader::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+    }
+
+    .loader::before {
+      border-top-color: #ff0000;
+      border-right-color: #ffffff;
+      border-bottom-color: #1a1aff;
+      border-left-color: #ffff00;
+      animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+    }
+
+    .loader::after {
+      inset: 4px;
+      border-top-color: #ff0066;
+      border-right-color: #999966;
+      border-bottom-color: #66ffff;
+      border-left-color: #001a00;
+      animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite reverse;
+    }
+
+    .loader-inner {
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      background: #3aeb34;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .cart-item.loading {
+      position: relative;
+      pointer-events: none;
+    }
+
+    .cart-item-loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 11;
+      display: none;
+    }
+
+    .cart-item.loading .cart-item-loader {
+      display: block;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--sea);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--sea-dark);
+      transform: translateY(-1px);
+    }
+    .nav-cta { padding: 10px 20px; }
+
+    /* Page hero */
+    .page-hero {
+      position: relative;
+      padding: 140px 0 72px;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(25, 40, 44, 0.52) 0%, rgba(25, 40, 44, 0.62) 100%),
+        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      transition: background 0.35s ease;
+    }
+    .page-hero-inner {
+      max-width: 700px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f0e6d6;
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.5rem);
+      line-height: 1.18;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+    .page-hero p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0;
+      color: #f2efe9;
+    }
+
+    /* Booking section */
+    .booking-section {
+      padding: 72px 0 88px;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .form-card {
+      padding: 36px;
+    }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sea);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .form-intro {
+      color: var(--muted);
+      margin: 0 0 28px;
+      font-size: 0.96rem;
+    }
+
+    /* Form */
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field label .optional {
+      font-weight: 400;
+      color: #7a878b;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d9d6cf;
+      border-radius: 4px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fcfcfa;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      min-height: 46px;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: #7fb5b2;
+      box-shadow: 0 0 0 3px rgba(47, 125, 122, 0.1);
+      background: #fff;
+    }
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #9aa5a8;
+    }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .form-note {
+      font-size: 0.84rem;
+      color: #7a878b;
+      margin: 0;
+    }
+    .form-status {
+      grid-column: 1 / -1;
+      display: none;
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    .form-status.success {
+      display: block;
+      background: #eef7f3;
+      border: 1px solid #cfe3d8;
+      color: #2f5f4a;
+    }
+    .form-status.error {
+      display: block;
+      background: #fbf1f1;
+      border: 1px solid #ecd2d2;
+      color: #7a3a3a;
+    }
+
+    /* Side panel */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .info-card {
+      padding: 30px;
+    }
+    .info-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .info-card > p {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+    }
+    .info-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .info-item .icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 50%;
+      background: #edf5f4;
+      color: var(--sea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .info-item .icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .info-item h4 {
+      margin: 0 0 3px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .info-item p, .info-item a {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .info-item a:hover { color: var(--sea); }
+
+    .expect-card {
+      padding: 28px 30px;
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .expect-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .expect-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .expect-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.7;
+    }
+    .expect-list li:last-child { margin-bottom: 0; }
+    .expect-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(201, 168, 106, 0.12), transparent 28%),
+        rgba(16, 29, 32, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open {
+      display: flex;
+      animation: overlayIn 0.18s ease-out;
+    }
+    @keyframes overlayIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal {
+      width: min(100%, 640px);
+      max-height: calc(100vh - 80px);
+      overflow: auto;
+      background: #fffefa;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 34px 100px rgba(8, 22, 24, 0.42);
+      animation: modalIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 112px;
+      padding: 20px 26px 18px;
+      background:
+        linear-gradient(90deg, #fffefa 0%, #fffefa 52%, rgba(255, 254, 250, 0.88) 66%, rgba(255, 254, 250, 0.18) 100%),
+        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85') right 58%/cover no-repeat,
+        #edf3f1;
+      border-bottom: 1px solid rgba(231, 225, 217, 0.9);
+    }
+    .modal-heading {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .modal-heading-copy {
+      min-width: 0;
+    }
+    .modal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sea-dark);
+      background: linear-gradient(145deg, #edf6f4, #faf4e7);
+      border: 1px solid #dae5df;
+      box-shadow: 0 8px 18px rgba(47, 125, 122, 0.08);
+    }
+    .modal-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .modal-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 26px;
+      width: 60px;
+      height: 4px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, var(--sea), var(--gold));
+    }
+    .modal-header .section-label {
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sea-dark);
+      position: relative;
+      z-index: 2;
+    }
+    .modal-header .section-label::after {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .modal-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 3.2vw, 1.9rem);
+      margin: 0 0 5px;
+      color: var(--ink);
+      line-height: 1.12;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 2;
+    }
+    .modal-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+      max-width: 560px;
+      position: relative;
+      z-index: 2;
+    }
+    .modal-close {
+      position: relative;
+      z-index: 3;
+      background: #ffffff;
+      border: 1px solid #e2ddd4;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      cursor: pointer;
+      color: #6a777b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 44px;
+      transition: all 0.2s ease;
+      box-shadow: 0 5px 14px rgba(31, 42, 46, 0.08);
+    }
+    .modal-close:hover {
+      color: #fff;
+      background: var(--sea);
+      border-color: var(--sea);
+      transform: rotate(3deg) translateY(-1px);
+      box-shadow: 0 8px 18px rgba(47, 125, 122, 0.22);
+    }
+    .modal-close:focus-visible,
+    .modal-form input:focus-visible,
+    .modal-form select:focus-visible,
+    .modal-form textarea:focus-visible,
+    .modal-form button:focus-visible {
+      outline: 3px solid rgba(201, 168, 106, 0.42);
+      outline-offset: 2px;
+    }
+    .modal-close svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+    .modal-body {
+      padding: 18px 26px 20px;
+      background: #fffefa;
+    }
+    .modal-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+    .modal-form .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #344245;
+      letter-spacing: 0.2px;
+    }
+    .modal-form .field input,
+    .modal-form .field select,
+    .modal-form .field textarea {
+      background: #faf9f5;
+      border: 1px solid #ddd9cf;
+      border-radius: 10px;
+      padding: 9px 12px;
+      min-height: 42px;
+      box-shadow: inset 0 1px 2px rgba(31, 42, 46, 0.025);
+    }
+    .modal-form .field input:hover,
+    .modal-form .field select:hover,
+    .modal-form .field textarea:hover {
+      border-color: #aebfbc;
+    }
+    .modal-form .field input:focus,
+    .modal-form .field select:focus,
+    .modal-form .field textarea:focus {
+      border-color: var(--sea);
+      box-shadow: 0 0 0 4px rgba(47, 125, 122, 0.11);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+    .modal-form .field textarea {
+      min-height: 58px;
+      line-height: 1.6;
+    }
+    .modal-status {
+      grid-column: 1 / -1;
+      display: none;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .modal-status.success {
+      display: block;
+      background: linear-gradient(90deg, #edf7f2, #f7fbf9);
+      border: 1px solid #cfe3d8;
+      color: #2f5f4a;
+    }
+    .modal-status.error {
+      display: block;
+      background: linear-gradient(90deg, #fbf2f2, #fff8f8);
+      border: 1px solid #ecd6d6;
+      color: #7a3a3a;
+    }
+    .modal-form .field[hidden] { display: none; }
+    .hotel-total-price {
+      padding: 14px 16px;
+      border: 1px solid #dce8e4;
+      border-radius: 8px;
+      background: #f4f8f6;
+    }
+    .hotel-total-price p { margin: 0; font-weight: 600; }
+    .hotel-total-price output { color: var(--sea-dark); font-size: 1.1rem; font-weight: 700; }
+    .hotel-period-fieldset {
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .hotel-period-fieldset legend {
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hotel-period-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hotel-period-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+    .modal-form .hotel-period-options input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      accent-color: var(--sea);
+    }
+    .modal-form .form-actions {
+      padding-top: 14px;
+      border-top: 1px solid #ebe6dc;
+      margin-top: 2px;
+      justify-content: space-between;
+    }
+    .modal-form .btn-primary {
+      min-width: 170px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--sea), var(--sea-dark));
+      box-shadow: 0 8px 18px rgba(47, 125, 122, 0.2);
+    }
+    .modal-form .btn-primary:hover {
+      box-shadow: 0 10px 22px rgba(47, 125, 122, 0.28);
+    }
+    .modal-form .form-note {
+      color: #728084;
+      text-align: right;
+    }
+    @media (max-width: 760px) {
+      .modal-overlay { padding: 10px; align-items: flex-end; }
+      .modal {
+        width: 100%;
+        max-height: calc(100vh - 20px);
+        border-radius: 18px 18px 12px 12px;
+      }
+      .modal-header { padding: 24px 20px 20px; }
+      .modal-header::before { left: 20px; width: 56px; }
+      .modal-heading { grid-template-columns: 44px 1fr; gap: 11px; }
+      .modal-icon { width: 44px; height: 44px; border-radius: 12px; }
+      .modal-icon svg { width: 21px; height: 21px; }
+      .modal-header h2 { font-size: 1.7rem; }
+      .modal-header p { padding-right: 4px; font-size: 0.88rem; }
+      .modal-close { width: 40px; height: 40px; flex-basis: 40px; }
+      .modal-body { padding: 22px 20px 24px; }
+      .modal-form { grid-template-columns: 1fr; gap: 16px; }
+      .modal-form .field.full { grid-column: span 1; }
+      .modal-form .form-actions { align-items: stretch; gap: 10px; }
+      .modal-form .form-actions .btn { width: 100%; }
+      .modal-form .form-note { text-align: center; }
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1a2629;
+      color: #c9d5d3;
+      padding: 48px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 24px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-about { color: #aebbb9; font-size: 0.94rem; max-width: 320px; margin: 0; }
+    .footer-col h4 {
+      margin: 0 0 16px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: #aebbb9; font-size: 0.94rem; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: #8f9e9c;
+    }
+
+    /* Mobile nav */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      display: block;
+    }
+
+    @media (max-width: 980px) {
+      .booking-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(251, 249, 246, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: 20px 24px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { width: 100%; text-align: center; }
+      .account-dropdown {
+        position: static;
+        margin-top: 10px;
+        box-shadow: none;
+      }
+      .page-hero { padding: 124px 0 56px; }
+      .booking-section { padding: 56px 0 72px; }
+      .form-card { padding: 28px 22px; }
+      .booking-form { grid-template-columns: 1fr; }
+      .field.full { grid-column: span 1; }
+      .form-actions { grid-column: span 1; flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Kyliee Chatbot */
+    .kyliee-chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      font-family: 'Open Sans', Arial, sans-serif;
+    }
+    .kyliee-toggle {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 64px;
+      height: 64px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(201, 168, 106, 0.72);
+      background: linear-gradient(145deg, #358c89 0%, var(--sea) 48%, var(--sea-dark) 100%);
+      color: var(--white);
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(31, 95, 93, 0.38), 0 0 0 4px rgba(47, 125, 122, 0.14);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kyliee-toggle::before {
+      content: "Chat with Kyliee";
+      position: absolute;
+      right: 74px;
+      white-space: nowrap;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 18px rgba(31, 42, 46, 0.22);
+      opacity: 0;
+      transform: translateX(6px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .kyliee-toggle:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(31, 95, 93, 0.45), 0 0 0 6px rgba(201, 168, 106, 0.2);
+    }
+    .kyliee-toggle:hover::before,
+    .kyliee-toggle:focus-visible::before {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .kyliee-toggle:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.45), 0 10px 28px rgba(31, 95, 93, 0.38);
+    }
+    .kyliee-toggle.hidden {
+      display: none;
+    }
+    .kyliee-toggle-logo {
+      width: 36px;
+      height: 36px;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(15, 45, 44, 0.25));
+    }
+    .kyliee-status-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+      animation: kylieePulse 2.4s infinite;
+    }
+    .kyliee-window {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 376px;
+      max-width: calc(100vw - 40px);
+      max-height: calc(100vh - 40px);
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 20px 54px rgba(25, 40, 44, 0.22), 0 4px 14px rgba(25, 40, 44, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(201, 168, 106, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.96);
+      transform-origin: bottom right;
+      transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+    }
+    .kyliee-window.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .kyliee-header {
+      position: relative;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #2b7572 0%, var(--sea) 45%, var(--sea-dark) 100%);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid rgba(201, 168, 106, 0.55);
+    }
+    .kyliee-avatar {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fffdf9, #f3ecdf);
+      border: 1.5px solid rgba(201, 168, 106, 0.75);
+      box-shadow: 0 4px 12px rgba(16, 46, 45, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kyliee-avatar svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+    .kyliee-avatar-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 2px solid var(--sea-dark);
+    }
+    .kyliee-header-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .kyliee-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+    .kyliee-subtitle {
+      margin-top: 2px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.86);
+      letter-spacing: 0.2px;
+    }
+    .kyliee-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .kyliee-close:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: rotate(90deg);
+    }
+    .kyliee-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      min-height: 240px;
+      max-height: 340px;
+      background:
+        radial-gradient(circle at top right, rgba(201, 168, 106, 0.08), transparent 55%),
+        linear-gradient(180deg, #faf7f2 0%, var(--cream) 100%);
+    }
+    .kyliee-message {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      animation: kylieeMsgIn 0.22s ease both;
+    }
+    .kyliee-message.user {
+      flex-direction: row-reverse;
+    }
+    .kyliee-message-bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.89rem;
+      line-height: 1.48;
+      word-wrap: break-word;
+    }
+    .kyliee-message.bot .kyliee-message-bubble {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(31, 42, 46, 0.05);
+    }
+    .kyliee-message.user .kyliee-message-bubble {
+      background: linear-gradient(135deg, var(--sea), var(--sea-dark));
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(31, 95, 93, 0.22);
+    }
+    .kyliee-quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 0 12px;
+    }
+    .kyliee-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(47, 125, 122, 0.28);
+      background: var(--white);
+      color: var(--sea-dark);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .kyliee-chip:hover {
+      background: #edf5f4;
+      border-color: var(--sea);
+      transform: translateY(-1px);
+    }
+    .kyliee-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 15px;
+    }
+    .kyliee-typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sea);
+      opacity: 0.45;
+      animation: kylieeDot 1.1s infinite ease-in-out;
+    }
+    .kyliee-typing span:nth-child(2) { animation-delay: 0.15s; }
+    .kyliee-typing span:nth-child(3) { animation-delay: 0.3s; }
+    .kyliee-input-area {
+      padding: 12px 14px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .kyliee-input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.89rem;
+      font-family: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kyliee-input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--sea);
+      box-shadow: 0 0 0 3px rgba(47, 125, 122, 0.14);
+    }
+    .kyliee-send {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--sea), var(--sea-dark));
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(31, 95, 93, 0.26);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .kyliee-send:hover {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 6px 16px rgba(31, 95, 93, 0.34);
+      filter: brightness(1.05);
+    }
+    .kyliee-send:disabled {
+      background: var(--muted);
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+    @keyframes kylieePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+    }
+    @keyframes kylieeMsgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes kylieeDot {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+    @media (max-width: 480px) {
+      .kyliee-window {
+        width: calc(100vw - 32px);
+        max-height: calc(100vh - 32px);
+        right: 0;
+        bottom: 0;
+      }
+      .kyliee-chatbot {
+        bottom: 16px;
+        right: 16px;
+      }
+      .kyliee-toggle::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Dreamland</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#" id="hotelNavLink">Hotel</a></li>
+        <li><a href="#" id="resortNavLink">Resort</a></li>
+        <li><a href="#" id="parkNavLink">Park</a></li>
+        <li><a href="#" id="accommodationNavLink">Accommodation</a></li>
+        <li><button type="button" class="cart-open-button" id="cartOpenButton" aria-haspopup="dialog" aria-controls="cartOverlay">My Cart <span class="cart-count" id="cartCount">0</span></button></li>
+        <li class="account-menu" id="accountMenu">
+          <button class="account-toggle" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountDropdown">My Account</button>
+          <ul class="account-dropdown" id="accountDropdown">
+            <li><a href="#" id="profileLink">Profile</a></li>
+            <li><a href="bookings.html" id="myBookingsLink">My Bookings</a></li>
+            <li><a href="#" id="myCartMenuLink">My Cart</a></li>
+            <li><a href="#" id="myCreditLink">My Credit</a></li>
+            <li><a href="#" id="transactionsLink">Transactions Summary</a></li>
+            <li><a href="index.html" id="signOutLink">Sign Out</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Page hero -->
+  <section class="page-hero" id="bookingHero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <p class="eyebrow">Bookings</p>
+        <h1>Reserve your stay at Dreamland.</h1>
+        <p>Tell us a few details about your visit and we’ll get back to you to confirm availability and help you plan the perfect getaway.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking form -->
+  <section class="booking-section">
+    <div class="container booking-grid">
+      <div class="card form-card" hidden>
+        <p class="section-label">Booking Inquiry</p>
+        <h2 class="section-title">Request a booking</h2>
+        <p class="form-intro">Fill out the form below and our team will contact you to confirm your reservation.</p>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="field">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Your full name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="phone">Cell Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="011-222 3333" required autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" name="guests" required>
+              <option value="" disabled selected>Select guests</option>
+              <option value="1">1 guest</option>
+              <option value="2">2 guests</option>
+              <option value="3">3 guests</option>
+              <option value="4">4 guests</option>
+              <option value="5">5 guests</option>
+              <option value="6+">6+ guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="checkIn">Check-in date</label>
+            <input type="date" id="checkIn" name="checkIn" required>
+          </div>
+          <div class="field">
+            <label for="checkOut">Check-out date</label>
+            <input type="date" id="checkOut" name="checkOut" required>
+          </div>
+          <div class="field full">
+            <label for="roomType">Accommodation type</label>
+            <select id="roomType" name="roomType" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="standard">Standard Room</option>
+              <option value="deluxe">Deluxe Room</option>
+              <option value="family">Family Room</option>
+              <option value="cottage">Cottage</option>
+              <option value="day-use">Day Use / Event</option>
+              <option value="other">Other / Not sure yet</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="message">Special requests <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="Let us know if you have any special requests or questions..."></textarea>
+          </div>
+
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+            <p class="form-note">This form sends an inquiry. We’ll confirm availability with you directly.</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="side-panel">
+        <div class="card info-card" hidden>
+          <h3>Booking information</h3>
+          <p>Prefer to book directly? Reach us using the details below.</p>
+
+          <div class="info-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p><a href="tel:+630000000000">+2772-492 7020</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="mailto:hello@dreamland.com">hello@dreamland.com</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-5.4 7-11.2A7 7 0 0 0 5 10.8C5 16.6 12 22 12 22Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            </div>
+            <div>
+              <h4>Location</h4>
+              <p>Add your resort address here<br>City, Province, Philippines</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div>
+              <h4>Office hours</h4>
+              <p>Open daily &bull; 8:00 AM &ndash; 8:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="expect-card">
+          <h3>What happens next?</h3>
+          <ul class="expect-list">
+            <li>We’ll review your booking request and check availability.</li>
+            <li>Our team will contact you by phone or email to confirm the details.</li>
+            <li>Once confirmed, we’ll share the next steps for your stay.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hotel Booking Modal -->
+  <div class="modal-overlay" id="hotelModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hotelModalTitle">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 21V5h18v16"/><path d="M7 21v-9h10v9"/><path d="M7 8h2M12 8h2M17 8h1"/></svg>
+          </span>
+          <div class="modal-heading-copy">
+            <p class="section-label" style="margin-bottom:6px;">Hotel</p>
+            <h2 id="hotelModalTitle">Hotel Booking Request</h2>
+            <p>Fill in your details and we’ll get back to you to confirm availability.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeHotelModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form" id="hotelBookingForm" novalidate>
+          <div class="field">
+            <label for="hotelName">Full Name</label>
+            <input type="text" id="hotelName" name="hotelName" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="hotelPhone">Cell Number</label>
+            <input type="tel" id="hotelPhone" name="hotelPhone" placeholder="+63 000 000 0000" required>
+          </div>
+          <div class="field full">
+            <label for="hotelGuests">Number of Guests</label>
+            <input type="number" id="hotelGuests" name="hotelGuests" min="1" step="1" placeholder="Enter guest count" required>
+          </div>
+          <fieldset class="field hotel-period-fieldset">
+            <legend>Booking Period</legend>
+            <div class="hotel-period-options">
+              <label for="hotelPeriodDay"><input type="checkbox" id="hotelPeriodDay" value="day"> Day</label>
+              <label for="hotelPeriodNight"><input type="checkbox" id="hotelPeriodNight" value="night"> Night</label>
+            </div>
+            <input type="hidden" id="hotelPeriod" name="hotelPeriod" value="">
+          </fieldset>
+          <div class="field">
+            <label for="hotelRoom">Room Type</label>
+            <select id="hotelRoom" name="hotelRoom" required>
+              <option value="" disabled selected>Select Room Type</option>
+              <option value="standard">Standard Room - R650</option>
+              <option value="deluxe">Deluxe Room - R900</option>
+              <option value="family">Family Room - R1,350</option>
+              <option value="suite">Suite - R1,200</option>
+            </select>
+          </div>
+          <div class="field" id="hotelDateField" hidden>
+            <label for="hotelDate">Date</label>
+            <input type="date" id="hotelDate" name="hotelDate">
+          </div>
+          <div class="field" id="hotelCheckInField" hidden>
+            <label for="hotelCheckIn">Check-in date</label>
+            <input type="date" id="hotelCheckIn" name="hotelCheckIn">
+          </div>
+          <div class="field" id="hotelCheckOutField" hidden>
+            <label for="hotelCheckOut">Check-out date</label>
+            <input type="date" id="hotelCheckOut" name="hotelCheckOut">
+          </div>
+          <div class="field full hotel-total-price">
+            <p>Total Price: <output id="hotelTotalPrice" aria-live="polite">R—</output></p>
+          </div>
+          <div id="hotelFormStatus" class="modal-status" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+            <p class="form-note">Adding this to your cart does not confirm or reserve it.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resort Booking Modal -->
+  <div class="modal-overlay" id="resortModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resortModalTitle">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M5 16c2-5 4-8 7-11 3 3 5 6 7 11"/><path d="M12 5v11"/></svg>
+          </span>
+          <div class="modal-heading-copy">
+            <p class="section-label" style="margin-bottom:6px;">Resort</p>
+            <h2 id="resortModalTitle">Resort Booking Request</h2>
+            <p>Plan your resort visit. Send your details and we’ll confirm availability.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="resortModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form" id="resortBookingForm" novalidate>
+          <div class="field">
+            <label for="resortName">Full Name</label>
+            <input type="text" id="resortName" name="resortName" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="resortPhone">Cell Number</label>
+            <input type="tel" id="resortPhone" name="resortPhone" placeholder="+63 000 000 0000" required>
+          </div>
+          <div class="field">
+            <label for="resortCheckIn">Check-In Date</label>
+            <input type="date" id="resortCheckIn" name="resortCheckIn" required>
+          </div>
+          <div class="field">
+            <label for="resortCheckOut">Check-Out Date</label>
+            <input type="date" id="resortCheckOut" name="resortCheckOut" required>
+          </div>
+          <div class="field">
+            <label for="resortGuests">Number of Guests</label>
+            <select id="resortGuests" name="resortGuests" required>
+              <option value="" disabled selected>Select Guests</option>
+              <option value="1-2">1-2 guests</option>
+              <option value="3-5">3-5 guests</option>
+              <option value="6-10">6-10 guests</option>
+              <option value="11+">11+ guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="resortPackage">Package Type</label>
+            <select id="resortPackage" name="resortPackage" required>
+              <option value="" disabled selected>Select Package</option>
+              <option value="day-tour">Day Tour - R450</option>
+              <option value="overnight">Overnight Stay - R1,100</option>
+              <option value="event">Event / Gathering - R2,500</option>
+              <option value="other">Other - R750</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="resortNotes">Special requests <span class="optional">(optional)</span></label>
+            <textarea id="resortNotes" name="resortNotes" placeholder="Any special requests or questions..."></textarea>
+          </div>
+          <div class="field full hotel-total-price">
+            <p>Total Price: <output id="resortTotalPrice" aria-live="polite">R—</output></p>
+          </div>
+          <div id="resortFormStatus" class="modal-status" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+            <p class="form-note">Adding this to your cart does not confirm or reserve it.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Park Booking Modal -->
+  <div class="modal-overlay" id="parkModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="parkModalTitle">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22V9"/><path d="M7 14c-3 0-5-2-5-5 3 0 5 1 5 3"/><path d="M17 14c3 0 5-2 5-5-3 0-5 1-5 3"/><path d="M12 9c-4 0-7-3-7-7 4 0 7 2 7 7Zm0 0c4 0 7-3 7-7-4 0-7 2-7 7Z"/></svg>
+          </span>
+          <div class="modal-heading-copy">
+            <p class="section-label" style="margin-bottom:6px;">Park</p>
+            <h2 id="parkModalTitle">Park Visit Request</h2>
+            <p>Book a park visit or event. Share your details and we’ll get in touch to confirm.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="parkModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form" id="parkBookingForm" novalidate>
+          <div class="field">
+            <label for="parkName">Full Name</label>
+            <input type="text" id="parkName" name="parkName" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="parkPhone">Cell Number</label>
+            <input type="tel" id="parkPhone" name="parkPhone" placeholder="011-222 3333" required>
+          </div>
+          <div class="field">
+            <label for="parkVisitDate">Visit Date</label>
+            <input type="date" id="parkVisitDate" name="parkVisitDate" required>
+          </div>
+          <div class="field">
+            <label for="parkVisitors">Number of Visitors</label>
+            <select id="parkVisitors" name="parkVisitors" required>
+              <option value="" disabled selected>Select Visitors</option>
+              <option value="1-5">1-5 visitors</option>
+              <option value="6-15">6-15 visitors</option>
+              <option value="16-30">16-30 visitors</option>
+              <option value="31+">31+ visitors</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="parkPackage">Visit type</label>
+            <select id="parkPackage" name="parkPackage" required>
+              <option value="" disabled selected>Select Visit Type</option>
+              <option value="day-pass">Day Pass - R250</option>
+              <option value="picnic">Picnic / Gathering - R600</option>
+              <option value="event">Event - R1,500</option>
+              <option value="other">Other - R400</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="parkNotes">Special requests <span class="optional">(optional)</span></label>
+            <textarea id="parkNotes" name="parkNotes" placeholder="Any special requests or questions..."></textarea>
+          </div>
+          <div class="field full hotel-total-price">
+            <p>Total Price: <output id="parkTotalPrice" aria-live="polite">R—</output></p>
+          </div>
+          <div id="parkFormStatus" class="modal-status" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+            <p class="form-note">Adding this to your cart does not confirm or reserve it.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accommodation Booking Modal -->
+  <div class="modal-overlay" id="accommodationModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="accommodationModalTitle">
+      <div class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 11h18v10"/><path d="M5 11V7h14v4"/><path d="M7 16h10"/><path d="M7 21v-5M17 21v-5"/></svg>
+          </span>
+          <div class="modal-heading-copy">
+            <p class="section-label" style="margin-bottom:6px;">Accommodation</p>
+            <h2 id="accommodationModalTitle">Accommodation Booking Request</h2>
+            <p>Reserve your accommodation. Send your details and we’ll confirm your stay.</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="accommodationModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="modal-form" id="accommodationBookingForm" novalidate>
+          <div class="field">
+            <label for="accomName">Full Name</label>
+            <input type="text" id="accomName" name="accomName" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="accomPhone">Cell Number</label>
+            <input type="tel" id="accomPhone" name="accomPhone" placeholder="+63 000 000 0000" required>
+          </div>
+          <div class="field full">
+            <label for="accomPeriod">Stay Period</label>
+            <select id="accomPeriod" name="accomPeriod" required>
+              <option value="" disabled selected>-----Period-----</option>
+              <option value="1-day">1 Day - R550</option>
+              <option value="weekend">1 Weekend - R1,250</option>
+              <option value="weekdays">1 Weekdays (Mon-Fri) - R1,800</option>
+              <option value="week">1 Week - R2,000</option>
+              <option value="2-weeks">2 Weeks - R3,500</option>
+              <option value="1-month">1 Month - R5,000</option>
+              <option value="3-month">3 Months - R12,000</option>
+              <option value="6-month">6 Months - R30,000</option>
+              <option value="1-year">1 Year - R50,000</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="accomGuests">Number of Guests</label>
+            <select id="accomGuests" name="accomGuests" required>
+              <option value="" disabled selected>Select Guests</option>
+              <option value="1-2">1-2 guests</option>
+              <option value="3-4">3-4 guests</option>
+              <option value="5-8">5-8 guests</option>
+              <option value="9+">9+ guests</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="accomType">Accommodation Type</label>
+            <select id="accomType" name="accomType" required>
+              <option value="" disabled selected>Select Type</option>
+              <option value="room">Room</option>
+              <option value="cottage">Cottage</option>
+              <option value="villa">Villa</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="accomNotes">Special requests <span class="optional">(optional)</span></label>
+            <textarea id="accomNotes" name="accomNotes" placeholder="Any special requests or questions..."></textarea>
+          </div>
+          <div class="field full hotel-total-price">
+            <p>Total Price: <output id="accomTotalPrice" aria-live="polite">R—</output></p>
+          </div>
+          <div id="accomFormStatus" class="modal-status" role="status" aria-live="polite"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add to Cart</button>
+            <p class="form-note">Adding this to your cart does not confirm or reserve it.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+      <div class="cart-drawer-header">
+        <h2 id="cartDrawerTitle">My Cart</h2>
+        <button type="button" class="credit-close" id="cartCloseButton" aria-label="Close My Cart">&times;</button>
+      </div>
+      <p class="cart-status" id="cartStatus" role="status" aria-live="polite"></p>
+      <p class="cart-status" id="cartEmailStatus" role="status" aria-live="polite"></p>
+      <div class="cart-items" id="cartItems"></div>
+    </aside>
+  </div>
+
+  <div class="credit-overlay" id="creditOverlay" aria-hidden="true">
+    <aside class="credit-drawer" role="dialog" aria-modal="true" aria-labelledby="creditDrawerTitle">
+      <div class="credit-drawer-header">
+        <h2 id="creditDrawerTitle">My Credit</h2>
+        <button type="button" class="credit-close" id="creditClose" aria-label="Close My Credit">&times;</button>
+      </div>
+      <div class="credit-balance-card">
+        <span>Credit balance</span>
+        <strong id="creditBalance">Loading...</strong>
+      </div>
+      <button type="button" class="btn btn-primary credit-topup-button" id="creditTopupButton" aria-expanded="false" aria-controls="creditTopupOptions">Top Up</button>
+      <div class="credit-topup-options" id="creditTopupOptions" aria-label="Top-up options">
+        <button type="button" class="credit-method brand-eazyload"><span class="voucher-logo">Easy<span>load</span></span></button>
+        <button type="button" class="credit-method brand-1foryou"><span class="voucher-logo">1<span>ForYou</span></span></button>
+        <button type="button" class="credit-method brand-ott"><span class="voucher-logo"><img src="https://ottvoucher.com/wp-content/uploads/elementor/thumbs/OTT-Voucher-logo-dark-100h-qw15opzgjbli683dq3ew7pls0y3su6gvj4xkximj28.png" alt="OTT Voucher"></span></button>
+        <button type="button" class="credit-method brand-bluvoucher"><span class="voucher-logo">Blu<span>Voucher</span></span></button>
+        <button type="button" class="credit-method brand-kazang"><span class="voucher-logo">Ka<span>zang</span></span></button>
+        <button type="button" class="credit-method brand-zapper"><span class="voucher-logo"><img src="https://www.zapper.com/wp-content/uploads/2023/08/cropped-cropped-Group-1202.png" alt="Zapper"></span></button>
+      </div>
+      <form class="credit-pin-entry" id="creditPinForm" hidden>
+        <h3 id="creditPinTitle">Enter voucher PIN</h3>
+        <label for="creditPin">Recharge PIN</label>
+        <input id="creditPin" name="pin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button type="submit" class="btn btn-primary credit-pin-submit">Continue</button>
+        <p class="credit-pin-status" id="creditPinStatus" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Kyliee Chatbot -->
+  <div class="kyliee-chatbot">
+    <div class="kyliee-window" id="kylieeWindow" role="dialog" aria-label="Chat with Kyliee">
+      <div class="kyliee-header">
+        <div class="kyliee-avatar" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 16.5C6 10.701 11.373 6 18 6C24.627 6 30 10.701 30 16.5C30 22.299 24.627 27 18 27C15.93 27 13.982 26.541 12.28 25.734L7.2 28.2L8.77 23.38C7.03 21.55 6 19.135 6 16.5Z" fill="#2f7d7a"/>
+            <path d="M14.2 11.8V21.2M19.8 11.8L15.1 16.4L20.2 21.2" stroke="#fbf9f6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24.2 9.5L24.8 11.2L26.5 11.8L24.8 12.4L24.2 14.1L23.6 12.4L21.9 11.8L23.6 11.2L24.2 9.5Z" fill="#c9a86a"/>
+          </svg>
+          <span class="kyliee-avatar-badge"></span>
+        </div>
+        <div class="kyliee-header-info">
+          <div class="kyliee-name">Kyliee</div>
+          <div class="kyliee-subtitle">Dreamland Concierge &bull; Online</div>
+        </div>
+        <button class="kyliee-close" id="kylieeClose" type="button" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="kyliee-messages" id="kylieeMessages">
+        <div class="kyliee-message bot">
+          <div class="kyliee-message-bubble">Good day. I am Kyliee, your Dreamland concierge. Ask me for room rates, custom stay estimates, resort policies, or your account balance.</div>
+        </div>
+        <div class="kyliee-quick-replies" id="kylieeQuickReplies">
+          <button type="button" class="kyliee-chip" data-message="What are your room and package rates?">Rates</button>
+          <button type="button" class="kyliee-chip" data-message="How much is a Deluxe Room for 2 guests for 2 nights?">Estimate Stay</button>
+          <button type="button" class="kyliee-chip" data-message="What amenities do you offer?">Amenities</button>
+          <button type="button" class="kyliee-chip" data-message="What are check-in times and policies?">Check-in &amp; Policies</button>
+        </div>
+      </div>
+      <div class="kyliee-input-area">
+        <input type="text" class="kyliee-input" id="kylieeInput" placeholder="Ask Kyliee anything..." aria-label="Chat message">
+        <button class="kyliee-send" id="kylieeSend" type="button" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <button class="kyliee-toggle" id="kylieeToggle" type="button" aria-label="Open chat with Kyliee">
+      <svg class="kyliee-toggle-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6.5 18.5C6.5 11.873 12.544 6.5 20 6.5C27.456 6.5 33.5 11.873 33.5 18.5C33.5 25.127 27.456 30.5 20 30.5C17.64 30.5 15.42 29.963 13.49 29.02L7.7 31.8L9.51 26.32C7.62 24.24 6.5 21.5 6.5 18.5Z" fill="#fbf9f6" fill-opacity="0.18" stroke="#fbf9f6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M15.2 13.2V23.8M21.8 13.2L16.3 18.5L22.2 23.8" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M27.6 10.2L28.35 12.25L30.4 13L28.35 13.75L27.6 15.8L26.85 13.75L24.8 13L26.85 12.25L27.6 10.2Z" fill="#c9a86a"/>
+      </svg>
+      <span class="kyliee-status-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Dreamland</div>
+          <p class="footer-about">A peaceful escape where comfort, nature, and warm hospitality come together.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#amenities">Amenities</a></li>
+            <li><a href="index.html#experience">Experience</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:072-492-7020">072-492 7020</a></li>
+            <li><a href="mailto:admin@dreamland.com">admin@dreamland.com</a></li>
+            <li><span style="color:#aebbb9; font-size:0.94rem;">Burgersfort, Limpopo Province</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dreamland. All rights reserved.</span>
+        <span>Your peaceful escape awaits.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var creditLink = document.getElementById('myCreditLink');
+      var creditOverlay = document.getElementById('creditOverlay');
+      var creditClose = document.getElementById('creditClose');
+      var topupButton = document.getElementById('creditTopupButton');
+      var topupOptions = document.getElementById('creditTopupOptions');
+      var pinForm = document.getElementById('creditPinForm');
+      var pinTitle = document.getElementById('creditPinTitle');
+      var pinInput = document.getElementById('creditPin');
+      var pinStatus = document.getElementById('creditPinStatus');
+      var creditBalance = document.getElementById('creditBalance');
+      var accountMenu = document.getElementById('accountMenu');
+      var accountToggle = document.getElementById('accountToggle');
+      if (!creditLink || !creditOverlay) return;
+
+      function refreshCreditBalance() {
+        if (!creditBalance) return;
+        creditBalance.textContent = 'Loading...';
+        fetch('/api/credit', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (response.status === 401) {
+                creditBalance.textContent = 'Sign in to view';
+                return;
+              }
+              if (!response.ok) throw new Error(data.error || 'Could not load credit balance.');
+              creditBalance.textContent = 'ZAR ' + (data.creditBalanceCents / 100).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+              });
+            });
+          })
+          .catch(function (error) {
+            console.error(error);
+            creditBalance.textContent = 'Balance unavailable';
+          });
+      }
+
+      function openCreditDrawer() {
+        refreshCreditBalance();
+        creditOverlay.classList.add('open');
+        creditOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        window.setTimeout(function () { if (creditClose) creditClose.focus(); }, 80);
+      }
+      function closeCreditDrawer() {
+        creditOverlay.classList.remove('open');
+        creditOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (creditLink) creditLink.focus();
+      }
+      creditLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        openCreditDrawer();
+      });
+      refreshCreditBalance();
+      if (creditClose) creditClose.addEventListener('click', closeCreditDrawer);
+      creditOverlay.addEventListener('click', function (event) {
+        if (event.target === creditOverlay) closeCreditDrawer();
+      });
+      if (topupButton && topupOptions) {
+        topupButton.addEventListener('click', function () {
+          var isOpen = topupOptions.classList.toggle('open');
+          topupButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+      topupOptions.querySelectorAll('.credit-method').forEach(function (method) {
+        method.addEventListener('click', function () {
+          topupOptions.querySelectorAll('.credit-method').forEach(function (item) { item.classList.remove('selected'); });
+          method.classList.add('selected');
+          pinForm.hidden = false;
+          pinTitle.textContent = 'Enter ' + method.textContent.trim() + ' recharge PIN';
+          pinInput.value = '';
+          pinStatus.textContent = '';
+          window.setTimeout(function () { pinInput.focus(); }, 0);
+        });
+      });
+      if (pinForm) {
+        pinForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!pinForm.checkValidity()) {
+            pinForm.reportValidity();
+            return;
+          }
+          pinInput.value = '';
+          pinStatus.textContent = 'Voucher redemption is not connected yet. Your PIN was not sent or saved.';
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && creditOverlay.classList.contains('open')) closeCreditDrawer();
+      });
+    })();
+  </script>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var links = document.getElementById('navLinks');
+      var accountMenu = document.getElementById('accountMenu');
+      var accountToggle = document.getElementById('accountToggle');
+      if (!toggle || !links) return;
+
+      toggle.addEventListener('click', function () {
+        var isOpen = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      links.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          if (accountMenu) accountMenu.classList.remove('open');
+          if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      if (accountMenu && accountToggle) {
+        accountToggle.addEventListener('click', function () {
+          var isOpen = accountMenu.classList.toggle('open');
+          accountToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (event) {
+          if (!accountMenu.contains(event.target)) {
+            accountMenu.classList.remove('open');
+            accountToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && accountMenu.classList.contains('open')) {
+            accountMenu.classList.remove('open');
+            accountToggle.setAttribute('aria-expanded', 'false');
+            accountToggle.focus();
+          }
+        });
+      }
+    })();
+
+    (function () {
+      var openButton = document.getElementById('cartOpenButton');
+      var closeButton = document.getElementById('cartCloseButton');
+      var overlay = document.getElementById('cartOverlay');
+      var itemsContainer = document.getElementById('cartItems');
+      var status = document.getElementById('cartStatus');
+      var emailStatus = document.getElementById('cartEmailStatus');
+      var countBadge = document.getElementById('cartCount');
+      var accountMenu = document.getElementById('accountMenu');
+      var accountToggle = document.getElementById('accountToggle');
+      var menuCartLink = document.getElementById('myCartMenuLink');
+      var menuToggle = document.getElementById('menuToggle');
+      var navLinks = document.getElementById('navLinks');
+      var creditBalance = document.getElementById('creditBalance');
+      var labels = {
+        hotelName: 'Name', hotelPhone: 'Phone', hotelCheckIn: 'Check-in',
+        hotelCheckOut: 'Check-out', hotelGuests: 'Guests', hotelRoom: 'Room',
+        hotelPeriod: 'Booking Period', hotelPricePerPerson: 'Rate',
+        hotelPricePeriod: 'Period', hotelPriceDuration: 'Duration',
+        hotelGroupDiscount: 'Group discount', hotelPriceTotal: 'Estimated total',
+        bookingReference: 'Reference',
+        hotelNotes: 'Requests', resortName: 'Name', resortPhone: 'Phone',
+        resortCheckIn: 'Check-in', resortCheckOut: 'Check-out',
+        resortGuests: 'Guests', resortPackage: 'Package',
+        resortPriceDuration: 'Duration', resortPriceTotal: 'Total Price',
+        resortNotes: 'Requests',
+        parkName: 'Name', parkPhone: 'Phone', parkVisitDate: 'Visit date',
+        parkVisitors: 'Visitors', parkPackage: 'Visit type',
+        parkPriceDuration: 'Duration', parkPriceTotal: 'Total Price',
+        parkNotes: 'Requests',
+        accomName: 'Name', accomPhone: 'Phone', accomCheckIn: 'Check-in',
+        accomCheckOut: 'Check-out', accomPeriod: 'Stay Period', accomGuests: 'Guests', accomType: 'Accommodation',
+        accomPriceDuration: 'Duration', accomPriceTotal: 'Total Price',
+        accomNotes: 'Requests'
+      };
+      var accomPeriodLabels = {
+        '1-day': '1 Day',
+        weekend: '1 Weekend',
+        weekdays: '1 Weekdays (Mon-Fri)',
+        week: '1 Week',
+        '2-weeks': '2 Weeks',
+        '1-month': '1 Month',
+        '3-month': '3 Months',
+        '6-month': '6 Months',
+        '1-year': '1 Year'
+      };
+
+      if (!openButton || !overlay || !itemsContainer || !countBadge) return;
+
+      function requestJson(url, options) {
+        return fetch(url, options).then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            if (!response.ok) throw new Error(data.error || 'The cart request could not be completed.');
+            return data;
+          });
+        });
+      }
+
+      function formatCreditBalance(balanceCents) {
+        return 'ZAR ' + (balanceCents / 100).toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function renderCart(items) {
+        itemsContainer.textContent = '';
+        countBadge.textContent = String(items.length);
+        if (!items.length) {
+          var empty = document.createElement('p');
+          empty.className = 'cart-empty';
+          empty.textContent = 'Your cart is empty.';
+          itemsContainer.appendChild(empty);
+          return;
+        }
+
+        items.forEach(function (item) {
+          var card = document.createElement('article');
+          card.className = 'cart-item';
+          var header = document.createElement('div');
+          header.className = 'cart-item-header';
+          var title = document.createElement('h3');
+          title.textContent = item.bookingType.charAt(0).toUpperCase() + item.bookingType.slice(1);
+          var removeButton = document.createElement('button');
+          removeButton.type = 'button';
+          removeButton.className = 'cart-remove';
+          removeButton.textContent = 'Remove';
+          removeButton.setAttribute('aria-label', 'Remove ' + title.textContent + ' from cart');
+          removeButton.addEventListener('click', function () {
+            removeButton.disabled = true;
+            requestJson('/api/cart/' + encodeURIComponent(item.id), {
+              method: 'DELETE',
+              credentials: 'same-origin'
+            }).then(function () {
+              document.dispatchEvent(new Event('dreamland-cart-updated'));
+            }).catch(function (error) {
+              removeButton.disabled = false;
+              status.textContent = error.message;
+            });
+          });
+          if (item.bookingType !== 'hotel') header.appendChild(title);
+          header.appendChild(removeButton);
+          card.appendChild(header);
+          function appendDetail(label, value) {
+            if (!value) return;
+            var detail = document.createElement('p');
+            detail.className = 'cart-detail';
+            detail.textContent = label + ': ' + value;
+            card.appendChild(detail);
+          }
+          if (item.bookingType === 'hotel') {
+            var bookingPeriod = item.details.hotelPeriod || '';
+            bookingPeriod = bookingPeriod.replace(/-/g, ' ').replace(/\b\w/g, function (letter) { return letter.toUpperCase(); });
+            appendDetail('Booking Type', 'Hotel');
+            appendDetail('Number of people', item.details.hotelGuests);
+            appendDetail('Booking period', bookingPeriod);
+            if (item.details.hotelDate) {
+              appendDetail('Date', item.details.hotelDate);
+            } else if (item.details.hotelCheckIn && item.details.hotelCheckOut) {
+              appendDetail(
+                'Check-In-Slot',
+                item.details.hotelCheckIn + ' - ' + item.details.hotelCheckOut
+              );
+            }
+            appendDetail('Total Price', (item.details.hotelPriceTotal || '').replace(/^ZAR\s*/, 'R'));
+          } else {
+            Object.keys(item.details).forEach(function (key) {
+              var val = item.details[key];
+              if (key === 'accomPeriod') {
+                val = accomPeriodLabels[val] || val;
+              } else if (key === 'resortPriceTotal' || key === 'parkPriceTotal' || key === 'accomPriceTotal') {
+                val = String(val).replace(/^ZAR\s*/, 'R');
+              }
+              appendDetail((labels[key] || key), val);
+            });
+          }
+          var totalPriceValue = item.details.hotelPriceTotal || item.details.resortPriceTotal || item.details.parkPriceTotal || item.details.accomPriceTotal;
+          var isPayable = item.bookingType === 'hotel' || Boolean(totalPriceValue);
+          var payButton = document.createElement('button');
+          payButton.type = 'button';
+          payButton.className = 'btn btn-primary cart-pay-button';
+          payButton.textContent = isPayable ? 'PAY WITH MY CREDIT' : 'PRICE PENDING';
+          payButton.disabled = !isPayable;
+          var payStatus = document.createElement('p');
+          payStatus.className = 'cart-pay-status';
+          payStatus.setAttribute('role', 'status');
+          payStatus.setAttribute('aria-live', 'polite');
+
+          var itemLoader = document.createElement('div');
+          itemLoader.className = 'cart-item-loader';
+          var spinner = document.createElement('div');
+          spinner.className = 'loader';
+          var spinnerInner = document.createElement('div');
+          spinnerInner.className = 'loader-inner';
+          spinner.appendChild(spinnerInner);
+          itemLoader.appendChild(spinner);
+          card.appendChild(itemLoader);
+
+          payButton.addEventListener('click', function () {
+            payButton.disabled = true;
+            payStatus.textContent = 'Processing payment...';
+            card.classList.add('loading');
+            requestJson('/api/cart/' + encodeURIComponent(item.id) + '/pay', {
+              method: 'POST',
+              credentials: 'same-origin'
+            }).then(function (result) {
+              card.classList.remove('loading');
+              if (creditBalance) {
+                creditBalance.textContent = formatCreditBalance(result.creditBalanceCents);
+              }
+              status.textContent = 'Payment Successfully';
+              emailStatus.textContent = result.emailSent
+                ? ''
+                : 'Payment completed, but the confirmation emails could not be sent. Please contact the resort.';
+              card.remove();
+              var remainingCount = Math.max(0, Number(countBadge.textContent) - 1);
+              countBadge.textContent = String(remainingCount);
+              if (!remainingCount) {
+                var empty = document.createElement('p');
+                empty.className = 'cart-empty';
+                empty.textContent = 'Your cart is empty.';
+                itemsContainer.appendChild(empty);
+              }
+              document.dispatchEvent(new Event('dreamland-bookings-updated'));
+            }).catch(function (error) {
+              card.classList.remove('loading');
+              payButton.disabled = false;
+              payStatus.textContent = error.message;
+            });
+          });
+          if (!isPayable) {
+            payStatus.textContent = 'This booking cannot be paid until its price is confirmed.';
+          }
+          card.appendChild(payButton);
+          card.appendChild(payStatus);
+          itemsContainer.appendChild(card);
+        });
+      }
+
+      function loadCart() {
+        return requestJson('/api/cart', { credentials: 'same-origin' }).then(function (result) {
+          status.textContent = '';
+          emailStatus.textContent = '';
+          if (creditBalance && typeof result.creditBalanceCents === 'number') {
+            creditBalance.textContent = formatCreditBalance(result.creditBalanceCents);
+          }
+          renderCart(result.items);
+        }).catch(function (error) {
+          if (error.message.indexOf('sign in') !== -1) {
+            countBadge.textContent = '0';
+            itemsContainer.textContent = '';
+            var signInMessage = document.createElement('p');
+            signInMessage.className = 'cart-empty';
+            signInMessage.textContent = 'Please sign in to view your saved bookings.';
+            itemsContainer.appendChild(signInMessage);
+            var signInLink = document.createElement('a');
+            signInLink.className = 'btn btn-primary cart-sign-in-link';
+            signInLink.href = 'index.html?cartSignIn=1';
+            signInLink.textContent = 'Sign in to view your cart';
+            itemsContainer.appendChild(signInLink);
+            status.textContent = '';
+          } else {
+            status.textContent = error.message;
+          }
+        });
+      }
+
+      function openCart() {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        if (navLinks) navLinks.classList.remove('open');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+        loadCart();
+        window.setTimeout(function () { if (closeButton) closeButton.focus(); }, 80);
+      }
+
+      function closeCart() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        if (!document.querySelector('.modal-overlay.open, .credit-overlay.open, .bookings-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+        openButton.focus();
+      }
+
+      openButton.addEventListener('click', openCart);
+      if (menuCartLink) {
+        menuCartLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          openCart();
+        });
+      }
+      if (closeButton) closeButton.addEventListener('click', closeCart);
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) closeCart();
+      });
+      document.addEventListener('dreamland-cart-updated', loadCart);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && overlay.classList.contains('open')) closeCart();
+      });
+      loadCart();
+      if (new URLSearchParams(window.location.search).get('cart') === '1') openCart();
+    })();
+
+    // Booking modals (Hotel, Resort, Park, Accommodation)
+    (function () {
+      var modalMap = [
+        { linkId: 'hotelNavLink', modalId: 'hotelModal', formId: 'hotelBookingForm', statusId: 'hotelFormStatus', nameId: 'hotelName', checkInId: 'hotelCheckIn', checkOutId: 'hotelCheckOut', label: 'hotel booking', bookingType: 'hotel', backgroundUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80' },
+        { linkId: 'resortNavLink', modalId: 'resortModal', formId: 'resortBookingForm', statusId: 'resortFormStatus', nameId: 'resortName', checkInId: 'resortCheckIn', checkOutId: 'resortCheckOut', label: 'resort booking', bookingType: 'resort', backgroundUrl: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80' },
+        { linkId: 'parkNavLink', modalId: 'parkModal', formId: 'parkBookingForm', statusId: 'parkFormStatus', nameId: 'parkName', checkInId: 'parkVisitDate', checkOutId: null, label: 'park visit', bookingType: 'park', backgroundUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80' },
+        { linkId: 'accommodationNavLink', modalId: 'accommodationModal', formId: 'accommodationBookingForm', statusId: 'accomFormStatus', nameId: 'accomName', checkInId: null, checkOutId: null, label: 'accommodation booking', bookingType: 'accommodation', backgroundUrl: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1600&q=80' }
+      ];
+      var lastFocusedTrigger = null;
+      var bookingHero = document.getElementById('bookingHero');
+      (function setupHotelPriceEstimate() {
+        var rates = { standard: 650, deluxe: 900, family: 1350, suite: 1200 };
+        var roomNames = {
+          standard: 'Standard Room',
+          deluxe: 'Deluxe Room',
+          family: 'Family Room',
+          suite: 'Suite'
+        };
+        var room = document.getElementById('hotelRoom');
+        var guests = document.getElementById('hotelGuests');
+        var period = document.getElementById('hotelPeriod');
+        var dayPeriod = document.getElementById('hotelPeriodDay');
+        var nightPeriod = document.getElementById('hotelPeriodNight');
+        var dateField = document.getElementById('hotelDateField');
+        var bookingDate = document.getElementById('hotelDate');
+        var checkInField = document.getElementById('hotelCheckInField');
+        var checkOutField = document.getElementById('hotelCheckOutField');
+        var checkIn = document.getElementById('hotelCheckIn');
+        var checkOut = document.getElementById('hotelCheckOut');
+        var totalPriceOutput = document.getElementById('hotelTotalPrice');
+        if (!room || !guests || !period || !dayPeriod || !nightPeriod || !dateField || !bookingDate || !checkInField || !checkOutField || !checkIn || !checkOut || !totalPriceOutput) return;
+        bookingDate.min = getToday();
+
+        function formatOptionPrice(amount) {
+          var isWholeAmount = Number.isInteger(amount);
+          return 'R' + amount.toLocaleString('en-ZA', {
+            minimumFractionDigits: isWholeAmount ? 0 : 2,
+            maximumFractionDigits: 2
+          });
+        }
+
+        function updateRoomOptionPrices(guestCount, discountPercent, hasValidGuests) {
+          var hasInvalidDates = checkIn.value && checkOut.value && checkOut.value < checkIn.value;
+          var duration = 1;
+          if (checkIn.value && checkOut.value && !hasInvalidDates) {
+            var start = Date.parse(checkIn.value + 'T00:00:00Z');
+            var end = Date.parse(checkOut.value + 'T00:00:00Z');
+            duration = Math.max(1, (end - start) / 86400000);
+          }
+          var hasRange = checkIn.value && checkOut.value;
+          var hasRequiredDate = period.value === 'full-day'
+            ? hasRange
+            : period.value === 'day' || period.value === 'night'
+              ? bookingDate.value
+              : true;
+          var canCalculateTotal = hasValidGuests && period.value && !hasInvalidDates && hasRequiredDate;
+          Array.prototype.forEach.call(room.options, function (option) {
+            if (!option.value) return;
+            var amount = rates[option.value];
+            if (canCalculateTotal) {
+              var multiplier = period.value === 'full-day' ? 1.5 : 1;
+              amount = amount * multiplier * guestCount * duration * (100 - discountPercent) / 100;
+            }
+            option.textContent = roomNames[option.value] + ' - ' + formatOptionPrice(amount);
+          });
+        }
+
+        function updateEstimate() {
+          var baseRate = rates[room.value];
+          var guestCount = Number(guests.value);
+          var hasValidGuests = Number.isInteger(guestCount) && guestCount >= 1;
+          var discountPercent = hasValidGuests
+            ? (guestCount === 1 ? 0 : guestCount === 2 ? 20 : guestCount <= 4 ? 30 : 45)
+            : 0;
+          updateRoomOptionPrices(guestCount, discountPercent, hasValidGuests);
+          if (!baseRate || !period.value || !Number.isInteger(guestCount) || guestCount < 1) {
+            totalPriceOutput.textContent = 'R—';
+            return;
+          }
+          var rateMultiplier = period.value === 'full-day' ? 1.5 : 1;
+          var rate = baseRate * rateMultiplier;
+          var hasRange = checkIn.value && checkOut.value;
+          if (period.value === 'full-day' && !hasRange) {
+            totalPriceOutput.textContent = 'R—';
+            return;
+          }
+          if ((period.value === 'day' || period.value === 'night') && !bookingDate.value) {
+            totalPriceOutput.textContent = 'R—';
+            return;
+          }
+          if (hasRange && checkOut.value < checkIn.value) {
+            totalPriceOutput.textContent = 'R—';
+            return;
+          }
+          var duration = 1;
+          if (period.value === 'full-day' && hasRange) {
+            var start = Date.parse(checkIn.value + 'T00:00:00Z');
+            var end = Date.parse(checkOut.value + 'T00:00:00Z');
+            duration = Math.max(1, (end - start) / 86400000);
+          }
+          var total = rate * guestCount * duration * (100 - discountPercent) / 100;
+          totalPriceOutput.textContent = formatOptionPrice(total);
+        }
+
+        function syncPeriod() {
+          if (dayPeriod.checked && nightPeriod.checked) {
+            period.value = 'full-day';
+          } else if (dayPeriod.checked) {
+            period.value = 'day';
+          } else if (nightPeriod.checked) {
+            period.value = 'night';
+          } else {
+            period.value = '';
+          }
+          var fullDay = period.value === 'full-day';
+          var singlePeriod = period.value === 'day' || period.value === 'night';
+          var today = getToday();
+          var tomorrow = getTomorrow();
+          checkInField.hidden = !fullDay;
+          checkOutField.hidden = !fullDay;
+          dateField.hidden = !singlePeriod;
+          checkIn.required = fullDay;
+          checkOut.required = fullDay;
+          bookingDate.required = singlePeriod;
+          bookingDate.min = period.value === 'night' ? today : tomorrow;
+          checkIn.min = fullDay ? tomorrow : today;
+          checkOut.min = fullDay ? (checkIn.value || tomorrow) : today;
+          if (!fullDay) {
+            checkIn.value = '';
+            checkOut.value = '';
+            checkOut.min = checkIn.min;
+          }
+          if (!singlePeriod) bookingDate.value = '';
+          var validationMessage = period.value ? '' : 'Choose at least one booking period.';
+          dayPeriod.setCustomValidity(validationMessage);
+          nightPeriod.setCustomValidity(validationMessage);
+          updateEstimate();
+        }
+
+        [dayPeriod, nightPeriod].forEach(function (control) {
+          control.addEventListener('change', syncPeriod);
+        });
+        [guests, room, bookingDate, checkIn, checkOut].forEach(function (control) {
+          control.addEventListener('input', updateEstimate);
+          control.addEventListener('change', function () {
+            window.setTimeout(updateEstimate, 0);
+          });
+        });
+        document.getElementById('hotelBookingForm').addEventListener('reset', function () {
+          window.setTimeout(syncPeriod, 0);
+        });
+        syncPeriod();
+      })();
+
+      (function setupPackagePriceEstimates() {
+        function formatOptionPrice(amount) {
+          var isWholeAmount = Number.isInteger(amount);
+          return 'R' + amount.toLocaleString('en-ZA', {
+            minimumFractionDigits: isWholeAmount ? 0 : 2,
+            maximumFractionDigits: 2
+          });
+        }
+
+        function attachEstimate(cfg) {
+          var form = document.getElementById(cfg.formId);
+          var optionSelect = document.getElementById(cfg.optionId);
+          var groupSelect = document.getElementById(cfg.groupId);
+          var periodSelect = cfg.periodId ? document.getElementById(cfg.periodId) : null;
+          var checkIn = cfg.checkInId ? document.getElementById(cfg.checkInId) : null;
+          var checkOut = cfg.checkOutId ? document.getElementById(cfg.checkOutId) : null;
+          var totalOutput = document.getElementById(cfg.totalId);
+          if (!form || !optionSelect || !groupSelect || !totalOutput) return;
+
+          function update() {
+            if (cfg.periodRates && periodSelect) {
+              var flatRate = cfg.periodRates[periodSelect.value];
+              totalOutput.textContent = flatRate ? formatOptionPrice(flatRate) : 'R\u2014';
+              return;
+            }
+            var multiplier = cfg.groupMultipliers[groupSelect.value] || 0;
+            var hasValidDates = true;
+            var duration = 1;
+            if (periodSelect && cfg.periodMultipliers) {
+              duration = cfg.periodMultipliers[periodSelect.value] || 0;
+              hasValidDates = duration > 0;
+            } else if (checkIn && checkOut) {
+              if (!checkIn.value || !checkOut.value || checkOut.value < checkIn.value) {
+                hasValidDates = false;
+              } else {
+                var start = Date.parse(checkIn.value + 'T00:00:00Z');
+                var end = Date.parse(checkOut.value + 'T00:00:00Z');
+                duration = Math.max(1, (end - start) / 86400000);
+              }
+            }
+            var canScaleOptions = multiplier > 0 && hasValidDates;
+            Array.prototype.forEach.call(optionSelect.options, function (option) {
+              if (!option.value) return;
+              var base = cfg.rates[option.value];
+              var displayAmount = canScaleOptions ? base * multiplier * duration : base;
+              option.textContent = cfg.optionLabels[option.value] + ' - ' + formatOptionPrice(displayAmount);
+            });
+            var baseRate = cfg.rates[optionSelect.value];
+            if (!baseRate || !multiplier || !hasValidDates) {
+              totalOutput.textContent = 'R\u2014';
+              return;
+            }
+            totalOutput.textContent = formatOptionPrice(baseRate * multiplier * duration);
+          }
+
+          [optionSelect, groupSelect, periodSelect, checkIn, checkOut].forEach(function (control) {
+            if (!control) return;
+            control.addEventListener('input', update);
+            control.addEventListener('change', function () {
+              window.setTimeout(update, 0);
+            });
+          });
+          form.addEventListener('reset', function () {
+            window.setTimeout(update, 0);
+          });
+          update();
+        }
+
+        [
+          {
+            formId: 'resortBookingForm',
+            optionId: 'resortPackage',
+            groupId: 'resortGuests',
+            checkInId: 'resortCheckIn',
+            checkOutId: 'resortCheckOut',
+            totalId: 'resortTotalPrice',
+            rates: { 'day-tour': 450, overnight: 1100, event: 2500, other: 750 },
+            optionLabels: { 'day-tour': 'Day Tour', overnight: 'Overnight Stay', event: 'Event / Gathering', other: 'Other' },
+            groupMultipliers: { '1-2': 1, '3-5': 2, '6-10': 3, '11+': 4 }
+          },
+          {
+            formId: 'parkBookingForm',
+            optionId: 'parkPackage',
+            groupId: 'parkVisitors',
+            checkInId: null,
+            checkOutId: null,
+            totalId: 'parkTotalPrice',
+            rates: { 'day-pass': 250, picnic: 600, event: 1500, other: 400 },
+            optionLabels: { 'day-pass': 'Day Pass', picnic: 'Picnic / Gathering', event: 'Event', other: 'Other' },
+            groupMultipliers: { '1-5': 1, '6-15': 2, '16-30': 3, '31+': 4 }
+          },
+          {
+            formId: 'accommodationBookingForm',
+            optionId: 'accomType',
+            groupId: 'accomGuests',
+            periodId: 'accomPeriod',
+            checkInId: null,
+            checkOutId: null,
+            totalId: 'accomTotalPrice',
+            periodRates: {
+              '1-day': 550,
+              weekend: 1250,
+              weekdays: 1800,
+              week: 2000,
+              '2-weeks': 3500,
+              '1-month': 5000,
+              '3-month': 12000,
+              '6-month': 30000,
+              '1-year': 50000
+            }
+          }
+        ].forEach(attachEstimate);
+      })();
+
+      function setHeroBackground(imageUrl) {
+        if (!bookingHero) return;
+        bookingHero.style.background =
+          'linear-gradient(180deg, rgba(25, 40, 44, 0.52) 0%, rgba(25, 40, 44, 0.62) 100%), ' +
+          'url("' + imageUrl + '") center/cover no-repeat';
+      }
+
+      function addToCart(form, cfg, status, checkOut, minDate) {
+        var submitButton = form.querySelector('button[type="submit"]');
+        var details = {};
+        new FormData(form).forEach(function (value, key) {
+          if (typeof value === 'string') details[key] = value.trim();
+        });
+        if (submitButton) submitButton.disabled = true;
+        if (status) {
+          status.className = 'modal-status';
+          status.textContent = 'Adding to your cart...';
+        }
+
+        fetch('/api/session', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (response) {
+            if (response.status === 401) {
+              throw new Error('Please sign in before adding a booking to your cart.');
+            }
+            if (!response.ok) throw new Error('We could not verify your account. Please try again.');
+            return fetch('/api/cart', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ bookingType: cfg.bookingType, details: details })
+            });
+          })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (result) {
+              if (!response.ok) throw new Error(result.error || 'We could not add this booking to your cart.');
+              return result;
+            });
+          })
+          .then(function () {
+            if (status) {
+              status.className = 'modal-status success';
+              status.textContent = 'Your ' + cfg.label + ' was added to your cart. This is not a confirmed reservation.';
+            }
+            form.reset();
+            if (checkOut) checkOut.min = minDate;
+            document.dispatchEvent(new Event('dreamland-cart-updated'));
+          })
+          .catch(function (error) {
+            if (status) {
+              status.className = 'modal-status error';
+              status.textContent = error.message === 'Failed to fetch'
+                ? 'Could not reach the booking service. Please try again.'
+                : error.message;
+            }
+          })
+          .finally(function () {
+            if (submitButton) submitButton.disabled = false;
+          });
+      }
+
+      function getToday() {
+        var d = new Date();
+        var yyyy = d.getFullYear();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+      }
+
+      function getTomorrow() {
+        var d = new Date();
+        d.setDate(d.getDate() + 1);
+        var yyyy = d.getFullYear();
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        var dd = String(d.getDate()).padStart(2, '0');
+        return yyyy + '-' + mm + '-' + dd;
+      }
+
+      function openModal(overlay) {
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var firstField = overlay.querySelector('.modal-form input, .modal-form select, .modal-form textarea');
+        window.setTimeout(function () {
+          if (firstField) firstField.focus();
+        }, 80);
+      }
+
+      function closeModal(overlay) {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        // Only unlock scroll if no other modals are open
+        if (!document.querySelector('.modal-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+        var status = overlay.querySelector('.modal-status');
+        if (status) { status.className = 'modal-status'; status.textContent = ''; }
+        if (lastFocusedTrigger) {
+          lastFocusedTrigger.focus();
+          lastFocusedTrigger = null;
+        }
+      }
+
+      modalMap.forEach(function (cfg) {
+        var link = document.getElementById(cfg.linkId);
+        var overlay = document.getElementById(cfg.modalId);
+        var form = document.getElementById(cfg.formId);
+        var status = document.getElementById(cfg.statusId);
+        var checkIn = cfg.checkInId ? document.getElementById(cfg.checkInId) : null;
+        var checkOut = cfg.checkOutId ? document.getElementById(cfg.checkOutId) : null;
+        if (!link || !overlay || !form) return;
+
+        var minDate = getToday();
+        if (checkIn) checkIn.min = minDate;
+        if (checkOut) checkOut.min = minDate;
+
+        if (checkIn && checkOut) {
+          checkIn.addEventListener('change', function () {
+            if (checkIn.value) {
+              checkOut.min = checkIn.value;
+              if (checkOut.value && checkOut.value < checkIn.value) checkOut.value = checkIn.value;
+            }
+          });
+        }
+
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          lastFocusedTrigger = link;
+          setHeroBackground(cfg.backgroundUrl);
+          modalMap.forEach(function (item) {
+            var itemLink = document.getElementById(item.linkId);
+            if (itemLink) itemLink.classList.remove('active');
+          });
+          link.classList.add('active');
+          openModal(overlay);
+        });
+
+        // Close buttons (supports data-close-modal and the legacy hotel close button)
+        overlay.querySelectorAll('[data-close-modal], .modal-close').forEach(function (btn) {
+          btn.addEventListener('click', function () { closeModal(overlay); });
+        });
+
+        overlay.addEventListener('click', function (e) {
+          if (e.target === overlay) closeModal(overlay);
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (status) { status.className = 'modal-status'; status.textContent = ''; }
+          if (!form.checkValidity()) {
+            if (status) { status.className = 'modal-status error'; status.textContent = 'Please complete all required fields.'; }
+            form.reportValidity();
+            return;
+          }
+          if (checkIn && checkOut && checkOut.value < checkIn.value) {
+            if (status) { status.className = 'modal-status error'; status.textContent = 'Check-out date must be on or after the check-in date.'; }
+            return;
+          }
+          addToCart(form, cfg, status, checkOut, minDate);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay.open').forEach(function (overlay) {
+            closeModal(overlay);
+          });
+        }
+      });
+    })();
+
+    // Booking form handling (demo / no backend)
+    (function () {
+      var form = document.getElementById('bookingForm');
+      var status = document.getElementById('formStatus');
+      var checkIn = document.getElementById('checkIn');
+      var checkOut = document.getElementById('checkOut');
+      if (!form || !status) return;
+
+      // Prevent selecting past dates
+      var today = new Date();
+      var yyyy = today.getFullYear();
+      var mm = String(today.getMonth() + 1).padStart(2, '0');
+      var dd = String(today.getDate()).padStart(2, '0');
+      var minDate = yyyy + '-' + mm + '-' + dd;
+      checkIn.min = minDate;
+      checkOut.min = minDate;
+
+      checkIn.addEventListener('change', function () {
+        if (checkIn.value) {
+          checkOut.min = checkIn.value;
+          if (checkOut.value && checkOut.value < checkIn.value) {
+            checkOut.value = checkIn.value;
+          }
+        }
+      });
+
+      function showStatus(message, type) {
+        status.className = 'form-status ' + type;
+        status.textContent = message;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.className = 'form-status';
+        status.textContent = '';
+
+        if (!form.checkValidity()) {
+          showStatus('Please complete all required fields with valid details.', 'error');
+          form.reportValidity();
+          return;
+        }
+
+        if (checkOut.value < checkIn.value) {
+          showStatus('Check-out date must be on or after the check-in date.', 'error');
+          return;
+        }
+
+        var name = document.getElementById('fullName').value.trim();
+        showStatus('Thank you' + (name ? ', ' + name : '') + '! Your booking request has been prepared. Since this is a demo form, please contact us by phone or email to confirm your reservation.', 'success');
+        form.reset();
+        checkOut.min = minDate;
+      });
+    })();
+  </script>
+
+  <div class="profile-overlay" id="profileOverlay" aria-hidden="true">
+    <aside class="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle">
+      <div class="profile-drawer-header">
+        <h2 id="profileDrawerTitle">My Profile</h2>
+        <button type="button" class="profile-close" id="profileClose" aria-label="Close Profile">&times;</button>
+      </div>
+      <div class="profile-user-info">
+        <div class="profile-avatar">
+          <img src="https://ui-avatars.com/api/?name=User&background=2f7d7a&color=fff&size=80" alt="Profile" id="profileAvatar">
+        </div>
+        <div class="profile-user-details">
+          <h3 id="profileName">Loading...</h3>
+          <p id="profileEmail">Loading...</p>
+        </div>
+      </div>
+      <div class="profile-menu">
+        <button type="button" class="profile-menu-item" id="changePhotoBtn">
+          <span class="profile-menu-icon">📷</span>
+          <span class="profile-menu-text">Change photo</span>
+          <span class="profile-menu-arrow">&rsaquo;</span>
+        </button>
+        <button type="button" class="profile-menu-item" id="changeCredentialsBtn">
+          <span class="profile-menu-icon">🔑</span>
+          <span class="profile-menu-text">Change my credentials</span>
+          <span class="profile-menu-arrow">&rsaquo;</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="transactions-overlay" id="transactionsOverlay" aria-hidden="true">
+    <aside class="transactions-drawer" role="dialog" aria-modal="true" aria-labelledby="transactionsDrawerTitle">
+      <div class="transactions-drawer-header">
+        <h2 id="transactionsDrawerTitle">Transactions Summary</h2>
+        <button type="button" class="transactions-close" id="transactionsClose" aria-label="Close Transactions">&times;</button>
+      </div>
+      <div class="transactions-list" id="transactionsList">
+        <div class="transactions-empty">
+          <p>Loading transactions...</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      // Profile Drawer
+      var profileOverlay = document.getElementById('profileOverlay');
+      var profileClose = document.getElementById('profileClose');
+      var profileLink = document.getElementById('profileLink');
+      var signOutBtn = document.getElementById('signOutBtn');
+      var changePhotoBtn = document.getElementById('changePhotoBtn');
+      var changeCredentialsBtn = document.getElementById('changeCredentialsBtn');
+
+      function openProfile() {
+        if (!profileOverlay) return;
+        profileOverlay.classList.add('open');
+        profileOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var accountMenu = document.getElementById('accountMenu');
+        var accountToggle = document.getElementById('accountToggle');
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        loadProfileData();
+      }
+
+      function closeProfile() {
+        if (!profileOverlay) return;
+        profileOverlay.classList.remove('open');
+        profileOverlay.setAttribute('aria-hidden', 'true');
+        if (!document.querySelector('.modal-overlay.open, .credit-overlay.open, .cart-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function loadProfileData() {
+        var profileName = document.getElementById('profileName');
+        var profileEmail = document.getElementById('profileEmail');
+        var profileAvatar = document.getElementById('profileAvatar');
+
+        fetch('/api/user', { credentials: 'same-origin' })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (!response.ok) throw new Error(data.error || 'Could not load profile');
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (profileName) profileName.textContent = data.fullName || 'User';
+            if (profileEmail) profileEmail.textContent = data.email || 'N/A';
+            if (profileAvatar && data.fullName) {
+              profileAvatar.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.fullName) + '&background=2f7d7a&color=fff&size=80';
+            }
+          })
+          .catch(function (error) {
+            if (profileName) profileName.textContent = 'User';
+            if (profileEmail) profileEmail.textContent = 'Error loading';
+          });
+      }
+
+      if (profileLink) {
+        profileLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          openProfile();
+        });
+      }
+
+      if (profileClose) {
+        profileClose.addEventListener('click', closeProfile);
+      }
+
+      if (profileOverlay) {
+        profileOverlay.addEventListener('click', function (event) {
+          if (event.target === profileOverlay) closeProfile();
+        });
+      }
+
+      // Transactions Drawer
+      var transactionsOverlay = document.getElementById('transactionsOverlay');
+      var transactionsClose = document.getElementById('transactionsClose');
+      var transactionsLink = document.getElementById('transactionsLink');
+      var transactionsList = document.getElementById('transactionsList');
+
+      function openTransactions() {
+        if (!transactionsOverlay) return;
+        transactionsOverlay.classList.add('open');
+        transactionsOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        var accountMenu = document.getElementById('accountMenu');
+        var accountToggle = document.getElementById('accountToggle');
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        loadTransactions();
+      }
+
+      function closeTransactions() {
+        if (!transactionsOverlay) return;
+        transactionsOverlay.classList.remove('open');
+        transactionsOverlay.setAttribute('aria-hidden', 'true');
+        if (!document.querySelector('.modal-overlay.open, .credit-overlay.open, .cart-overlay.open, .profile-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function loadTransactions() {
+        if (!transactionsList) return;
+        transactionsList.innerHTML = '<div class="transactions-empty"><p>Loading transactions...</p></div>';
+
+        fetch('/api/transactions', { credentials: 'same-origin' })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (!response.ok) throw new Error(data.error || 'Could not load transactions');
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (!data.transactions || data.transactions.length === 0) {
+              transactionsList.innerHTML = '<div class="transactions-empty"><p>No transactions yet.</p></div>';
+              return;
+            }
+
+            var html = '';
+            data.transactions.forEach(function (tx) {
+              var date = new Date(tx.createdAt);
+              var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+              var dayName = dayNames[date.getDay()];
+              var dateStr = date.toLocaleDateString('en-ZA', { year: 'numeric', month: 'short', day: '2-digit' });
+              var timeStr = date.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', hour12: true });
+              var amountStr = (tx.amountCents / 100).toFixed(2);
+              var amountClass = tx.type === 'recharge' || tx.type === 'refund' ? 'positive' : 'negative';
+              var amountPrefix = tx.type === 'recharge' || tx.type === 'refund' ? '+' : '-';
+
+              html += '<div class="transaction-item">';
+              html += '<div class="transaction-header">';
+              html += '<span class="transaction-type ' + tx.type + '">' + tx.type + '</span>';
+              html += '<span class="transaction-amount ' + amountClass + '">' + amountPrefix + 'R' + amountStr + '</span>';
+              html += '</div>';
+              html += '<div class="transaction-details">';
+              html += '<div class="transaction-detail"><label>Date</label><span>' + dateStr + '</span></div>';
+              html += '<div class="transaction-detail"><label>Time</label><span>' + timeStr + '</span></div>';
+              html += '<div class="transaction-detail"><label>Day</label><span>' + dayName + '</span></div>';
+              html += '<div class="transaction-detail"><label>Ref</label><span class="transaction-reference">' + tx.reference + '</span></div>';
+              html += '</div>';
+              if (tx.description) {
+                html += '<div class="transaction-description">' + tx.description + '</div>';
+              }
+              html += '</div>';
+            });
+
+            transactionsList.innerHTML = html;
+          })
+          .catch(function (error) {
+            transactionsList.innerHTML = '<div class="transactions-empty"><p>Error loading transactions.</p></div>';
+          });
+      }
+
+      if (transactionsLink) {
+        transactionsLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          openTransactions();
+        });
+      }
+
+      if (transactionsClose) {
+        transactionsClose.addEventListener('click', closeTransactions);
+      }
+
+      if (transactionsOverlay) {
+        transactionsOverlay.addEventListener('click', function (event) {
+          if (event.target === transactionsOverlay) closeTransactions();
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && transactionsOverlay && transactionsOverlay.classList.contains('open')) {
+          closeTransactions();
+        }
+      });
+
+      if (changePhotoBtn) {
+        changePhotoBtn.addEventListener('click', function () {
+          alert('Photo upload feature coming soon!');
+        });
+      }
+
+      if (changeCredentialsBtn) {
+        changeCredentialsBtn.addEventListener('click', function () {
+          alert('Change credentials feature coming soon!');
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && profileOverlay && profileOverlay.classList.contains('open')) {
+          closeProfile();
+        }
+      });
+    })();
+  </script>
+  <script src="kyliee.js"></script>
+  <script src="bookings-drawer.js"></script>
+</body>
+</html>

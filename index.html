@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dreamland – a peaceful escape with comfortable stays, beautiful surroundings, and warm hospitality.">
+  <title>Dreamland | Your Peaceful Escape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1f2a2e;
+      --muted: #5f6f75;
+      --sand: #f7f4ef;
+      --cream: #fbf9f6;
+      --sea: #2f7d7a;
+      --sea-dark: #1f5f5d;
+      --gold: #c9a86a;
+      --white: #ffffff;
+      --line: #e7e1d9;
+      --max: 1120px;
+      --radius: 10px;
+      --shadow: 0 10px 30px rgba(31, 42, 46, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Open Sans', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(100% - 48px, var(--max));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(251, 249, 246, 0.95);
+      border-bottom: 1px solid rgba(231, 225, 217, 0.8);
+      backdrop-filter: blur(6px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+    }
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--sea-dark);
+    }
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--sea-dark); }
+    .account-menu { position: relative; }
+    .account-toggle {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .account-toggle:hover { color: var(--sea-dark); }
+    .account-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      min-width: 180px;
+      padding: 8px 0;
+      margin: 0;
+      list-style: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      z-index: 21;
+    }
+    .account-menu.open .account-dropdown { display: block; }
+    .account-dropdown a {
+      display: block;
+      padding: 9px 16px;
+      white-space: nowrap;
+    }
+    .account-dropdown a:hover { background: var(--sand); }
+    .credit-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31, 42, 46, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .credit-overlay.open {
+      background: rgba(31, 42, 46, 0.42);
+      visibility: visible;
+    }
+    .credit-drawer {
+      width: min(420px, 92vw);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31, 42, 46, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      padding: 28px;
+    }
+    .credit-overlay.open .credit-drawer { transform: translateX(0); }
+    .credit-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .credit-drawer-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+    }
+    .credit-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    /* Profile Drawer */
+    .profile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31, 42, 46, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .profile-overlay.open {
+      background: rgba(31, 42, 46, 0.42);
+      visibility: visible;
+    }
+    .profile-drawer {
+      width: min(420px, 92vw);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31, 42, 46, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      padding: 28px;
+    }
+    .profile-overlay.open .profile-drawer { transform: translateX(0); }
+    .profile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .profile-drawer-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+    }
+    .profile-close {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+    .profile-section {
+      margin: 24px 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .profile-section h3 {
+      margin: 0 0 12px;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+    .profile-field {
+      margin: 8px 0;
+      font-size: 0.95rem;
+    }
+    .profile-field label {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .profile-field span {
+      color: var(--ink);
+    }
+    .profile-user-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .profile-avatar {
+      flex-shrink: 0;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--sea);
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .profile-user-details h3 {
+      margin: 0 0 4px;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+    .profile-user-details p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .profile-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .profile-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .profile-menu-item:hover {
+      background: var(--sand);
+      border-color: var(--sea);
+    }
+    .profile-menu-icon {
+      font-size: 1.3rem;
+    }
+    .profile-menu-text {
+      flex: 1;
+      text-align: left;
+    }
+    .profile-menu-arrow {
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+    .profile-actions {
+      margin-top: 24px;
+    }
+
+    /* Transactions Drawer */
+    .transactions-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: flex;
+      justify-content: flex-end;
+      background: rgba(31, 42, 46, 0);
+      visibility: hidden;
+      transition: background 0.25s ease, visibility 0.25s ease;
+    }
+    .transactions-overlay.open {
+      background: rgba(31, 42, 46, 0.42);
+      visibility: visible;
+    }
+    .transactions-drawer {
+      width: min(500px, 92vw);
+      height: 100%;
+      overflow-y: auto;
+      background: var(--white);
+      box-shadow: -12px 0 36px rgba(31, 42, 46, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+    }
+    .transactions-overlay.open .transactions-drawer {
+      transform: translateX(0);
+    }
+    .transactions-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 1;
+    }
+    .transactions-drawer-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.5rem;
+    }
+    .transactions-close {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+    .transactions-list {
+      padding: 24px;
+    }
+    .transaction-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .transaction-item:last-child {
+      margin-bottom: 0;
+    }
+    .transaction-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .transaction-type {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .transaction-type.recharge {
+      color: #2d6a4f;
+    }
+    .transaction-type.buy {
+      color: #e76f51;
+    }
+    .transaction-type.refund {
+      color: #e9c46a;
+    }
+    .transaction-amount {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .transaction-amount.positive {
+      color: #2d6a4f;
+    }
+    .transaction-amount.negative {
+      color: #e76f51;
+    }
+    .transaction-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .transaction-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .transaction-detail label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.7;
+    }
+    .transaction-reference {
+      font-family: monospace;
+      background: var(--white);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+    }
+    .transaction-description {
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .transactions-empty {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--muted);
+    }
+    .transactions-empty p {
+      margin: 8px 0 0;
+    }
+
+    .credit-balance-card {
+      margin: 24px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--sea), var(--sea-dark));
+      color: var(--white);
+    }
+    .credit-balance-card span {
+      display: block;
+      font-size: 0.82rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .credit-balance-card strong {
+      display: block;
+      margin-top: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.2rem;
+    }
+    .credit-topup-button { width: 100%; }
+    .credit-topup-options {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .credit-topup-options.open { display: grid; }
+    .credit-method {
+      position: relative;
+      overflow: hidden;
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .credit-topup-options.open .credit-method {
+      animation: voucherEnter 0.42s cubic-bezier(.2,.75,.25,1) forwards;
+    }
+    .credit-topup-options.open .credit-method:nth-child(2) { animation-delay: 0.06s; }
+    .credit-topup-options.open .credit-method:nth-child(3) { animation-delay: 0.12s; }
+    .credit-topup-options.open .credit-method:nth-child(4) { animation-delay: 0.18s; }
+    .credit-topup-options.open .credit-method:nth-child(5) { animation-delay: 0.24s; }
+    .credit-topup-options.open .credit-method:nth-child(6) { animation-delay: 0.30s; }
+    .credit-method::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.72) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .credit-method:hover {
+      background: var(--white);
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 10px 22px rgba(31,42,46,0.12);
+    }
+    .credit-method:hover::after { transform: translateX(120%); }
+    .credit-method.selected {
+      border-color: var(--sea);
+      box-shadow: 0 0 0 3px rgba(47, 125, 122, 0.16), 0 10px 22px rgba(31,42,46,0.12);
+      animation: voucherPulse 0.38s ease;
+    }
+    .voucher-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 116px;
+      min-height: 44px;
+      font-size: 1.08rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+    }
+    .credit-method:hover .voucher-logo { transform: scale(1.06); }
+    .voucher-logo img { max-height: 44px; object-fit: contain; }
+    .brand-eazyload { background: linear-gradient(145deg, #fff8d8, #ffffff); }
+    .brand-eazyload .voucher-logo {
+      color: #f28c00;
+      font-family: Arial Black, Arial, sans-serif;
+      letter-spacing: -1px;
+    }
+    .brand-eazyload .voucher-logo span { color: #1f8f45; }
+    .brand-1foryou { background: linear-gradient(145deg, #fff1f1, #ffffff); }
+    .brand-1foryou .voucher-logo {
+      color: #ec008c;
+      font-family: Arial Black, Arial, sans-serif;
+      letter-spacing: -0.5px;
+    }
+    .brand-1foryou .voucher-logo span { color: #f58220; }
+    .brand-ott { background: linear-gradient(145deg, #fff7e8, #ffffff); }
+    .brand-bluvoucher { background: linear-gradient(145deg, #eaf6ff, #ffffff); }
+    .brand-bluvoucher .voucher-logo {
+      color: #0084d6;
+      font-family: Arial Black, Arial, sans-serif;
+    }
+    .brand-bluvoucher .voucher-logo span { color: #84c441; }
+    .brand-kazang { background: linear-gradient(145deg, #e7f8f2, #ffffff); }
+    .brand-kazang .voucher-logo {
+      color: #00a651;
+      font-family: Arial Black, Arial, sans-serif;
+    }
+    .brand-kazang .voucher-logo span { color: #ed1c24; }
+    .brand-zapper { background: linear-gradient(145deg, #edf8ff, #ffffff); }
+    .credit-pin-entry {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--cream);
+      animation: pinEntryIn 0.25s ease both;
+    }
+    .credit-pin-entry[hidden] { display: none; }
+    .credit-pin-entry h3 { margin: 0 0 12px; font-size: 1rem; color: var(--ink); }
+    .credit-pin-entry label { display: block; margin-bottom: 6px; font-size: 0.88rem; font-weight: 600; }
+    .credit-pin-entry input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d9d6cf;
+      border-radius: 4px;
+      font: inherit;
+      background: var(--white);
+    }
+    .credit-pin-entry input:focus { outline: 2px solid rgba(47,125,122,0.28); border-color: var(--sea); }
+    .credit-pin-submit { width: 100%; margin-top: 12px; }
+    .credit-pin-status { margin: 10px 0 0; color: var(--muted); font-size: 0.84rem; }
+    @keyframes pinEntryIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes voucherEnter {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes voucherPulse {
+      50% { transform: scale(1.035); }
+    }
+    .sign-in-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(31, 42, 46, 0.62);
+    }
+    .sign-in-modal.open { display: flex; }
+    .sign-in-dialog {
+      position: relative;
+      width: min(100%, 360px);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 24px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+    }
+    .sign-in-dialog:not(.register-dialog) h2 {
+      font-size: 1.5rem;
+    }
+    .sign-in-dialog:not(.register-dialog) .sign-in-intro {
+      margin-bottom: 16px;
+    }
+    .sign-in-dialog:not(.register-dialog) .sign-in-field {
+      margin-bottom: 12px;
+    }
+    .sign-in-dialog:not(.register-dialog) .sign-in-field label {
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+    .sign-in-dialog:not(.register-dialog) .sign-in-field input {
+      padding: 9px 10px;
+    }
+    .sign-in-dialog:not(.register-dialog) .sign-in-field select {
+      padding: 9px 10px;
+    }
+    .sign-in-dialog:not(.register-dialog) .sign-in-submit {
+      padding: 10px 16px;
+    }
+    .register-dialog {
+      width: min(100%, 350px);
+      padding: 18px;
+    }
+    .register-dialog h2 { font-size: 1.4rem; }
+    .register-dialog .sign-in-intro { margin-bottom: 10px; font-size: 0.9rem; }
+    .register-dialog .sign-in-field { margin-bottom: 8px; }
+    .register-dialog .sign-in-field label { margin-bottom: 3px; font-size: 0.9rem; }
+    .register-dialog .sign-in-field input {
+      padding: 7px 9px;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+    .register-dialog .sign-in-submit { padding: 9px 16px; }
+    .register-dialog .sign-in-status { min-height: 0; margin-top: 8px; font-size: 0.85rem; }
+    .register-dialog .sign-in-register { margin-top: 4px; font-size: 0.88rem; }
+    .sign-in-dialog h2 {
+      margin: 0 0 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--sea-dark);
+    }
+    .sign-in-intro { margin: 0 0 24px; color: var(--muted); }
+    .sign-in-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      padding: 4px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .sign-in-field { margin-bottom: 18px; }
+    .sign-in-field label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .sign-in-field input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+    .sign-in-field select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+    }
+    .sign-in-field input:focus {
+      outline: 2px solid var(--sea);
+      outline-offset: 1px;
+    }
+    .sign-in-field select:focus {
+      outline: 2px solid var(--sea);
+      outline-offset: 1px;
+    }
+    .sign-in-submit { width: 100%; }
+    .sign-in-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .sign-in-actions .sign-in-submit {
+      width: 100%;
+    }
+    .sign-in-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid var(--sea);
+      border-radius: 4px;
+      color: var(--sea-dark);
+      background: transparent;
+      font-weight: 600;
+      text-align: center;
+    }
+    .sign-in-secondary:hover {
+      background: var(--sand);
+    }
+    .forgot-password-link {
+      display: block;
+      margin: 8px 0 0;
+      color: var(--sea-dark);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: right;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .forgot-password-link:hover {
+      text-decoration: underline;
+    }
+    .sign-in-status {
+      min-height: 1.5em;
+      margin: 14px 0 0;
+      color: #8a3c35;
+      font-size: 0.92rem;
+    }
+    .sign-in-register {
+      margin: 8px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+    .sign-in-register a {
+      color: var(--sea-dark);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--sea);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--sea-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.8);
+      color: var(--white);
+      background: transparent;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .nav-cta { padding: 10px 20px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding-top: 76px;
+      color: var(--white);
+      background:
+        linear-gradient(180deg, rgba(25, 40, 44, 0.45) 0%, rgba(25, 40, 44, 0.55) 100%),
+        url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero-content {
+      max-width: 700px;
+      padding: 72px 0;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f0e6d6;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.15;
+      margin: 0 0 20px;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 0 32px;
+      color: #f2efe9;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sea);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.25;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .section-lead {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 0 40px;
+      font-size: 1.02rem;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .section-head .section-lead {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* About */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 420px;
+      background: #d9d4cb url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 1.02rem;
+    }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .highlight strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .highlight span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Amenities */
+    .amenities { background: var(--sand); }
+    .amenity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .amenity-card {
+      background: var(--white);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .amenity-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .amenity-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #edf5f4;
+      color: var(--sea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .amenity-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .amenity-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--ink);
+    }
+    .amenity-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    /* Experience / CTA banner */
+    .experience {
+      padding: 0;
+      background: var(--sea-dark);
+      color: var(--white);
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 460px;
+    }
+    .experience-image {
+      background: #8a9a96 url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+      min-height: 320px;
+    }
+    .experience-content {
+      padding: 72px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 620px;
+    }
+    .experience .section-label { color: #d7eae8; }
+    .experience .section-title { color: var(--white); }
+    .experience p {
+      color: #dbe8e6;
+      margin: 0 0 28px;
+      font-size: 1.02rem;
+      line-height: 1.8;
+    }
+    .experience .btn-primary {
+      background: var(--gold);
+      color: #2a2418;
+      align-self: flex-start;
+    }
+    .experience .btn-primary:hover { background: #d8ba7f; }
+
+    /* Contact */
+    .contact { background: var(--white); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-card {
+      background: var(--sand);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-item:first-of-type { padding-top: 0; }
+    .contact-item .icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 50%;
+      background: #edf5f4;
+      color: var(--sea);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-item .icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-item h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .contact-item p, .contact-item a {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+    .contact-item a:hover { color: var(--sea); }
+    .contact-note {
+      margin-top: 28px;
+      padding: 20px 22px;
+      background: #f0f7f6;
+      border-left: 3px solid var(--sea);
+      border-radius: 4px;
+      color: #4f6664;
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1a2629;
+      color: #c9d5d3;
+      padding: 48px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 24px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .footer-brand span { color: var(--gold); }
+    .footer-about { color: #aebbb9; font-size: 0.94rem; max-width: 320px; margin: 0; }
+    .footer-col h4 {
+      margin: 0 0 16px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      color: #aebbb9;
+      font-size: 0.94rem;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: #8f9e9c;
+    }
+
+    /* Responsive */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .menu-toggle svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      display: block;
+    }
+
+    @media (max-width: 980px) {
+      .amenity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid, .contact-grid, .experience-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .experience-image { min-height: 340px; }
+      .experience-content { padding: 48px 28px; max-width: none; }
+      .about-image { min-height: 340px; }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(251, 249, 246, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: 20px 24px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { width: 100%; text-align: center; }
+      .account-dropdown {
+        position: static;
+        margin-top: 10px;
+        box-shadow: none;
+      }
+      .sign-in-dialog { padding: 24px 20px; }
+      .register-dialog { padding: 16px; }
+      .hero { min-height: 78vh; }
+      .hero-content { padding: 56px 0; }
+      section { padding: 64px 0; }
+      .about-highlights { grid-template-columns: 1fr; }
+      .amenity-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 28px 22px; }
+    }
+
+    /* Gallery Button & Modal */
+    .gallery-trigger {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .gallery-trigger:hover { color: var(--sea-dark); }
+    .gallery-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(31, 42, 46, 0.68);
+      backdrop-filter: blur(4px);
+    }
+    .gallery-modal.open { display: flex; }
+    .gallery-dialog {
+      position: relative;
+      width: min(100%, 960px);
+      max-height: calc(100vh - 48px);
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .gallery-header h2 {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--sea-dark);
+      font-size: 1.45rem;
+    }
+    .gallery-header p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .gallery-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .gallery-close:hover { border-color: var(--sea); color: var(--sea-dark); }
+    .gallery-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 14px 24px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--line);
+    }
+    .gallery-filter-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .gallery-filter-btn:hover { border-color: var(--sea); color: var(--sea-dark); }
+    .gallery-filter-btn.active {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: var(--white);
+    }
+    .gallery-grid {
+      padding: 22px 24px 26px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(31, 42, 46, 0.14);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-card-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .gallery-card-caption span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .gallery-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(18, 25, 28, 0.88);
+    }
+    .gallery-lightbox.open { display: flex; }
+    .gallery-lightbox-inner {
+      position: relative;
+      max-width: min(92vw, 900px);
+      max-height: 90vh;
+      text-align: center;
+    }
+    .gallery-lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      margin: 0 auto;
+    }
+    .gallery-lightbox-caption {
+      margin-top: 12px;
+      color: #f0ece4;
+      font-size: 0.95rem;
+    }
+    .gallery-lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 1.35rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+    @media (max-width: 760px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">Dreamland</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><button class="gallery-trigger" id="openGallery" type="button" aria-haspopup="dialog" aria-controls="galleryModal">Gallery</button></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-primary nav-cta" href="bookings.html">Bookings</a></li>
+        <li class="account-menu" id="accountMenu">
+          <button class="account-toggle" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountDropdown">My Account</button>
+          <ul class="account-dropdown" id="accountDropdown">
+            <li><a href="#" id="profileLink">Profile</a></li>
+            <li><a href="bookings.html" id="myBookingsLink">My bookings</a></li>
+            <li><a href="bookings.html?cart=1">My Cart</a></li>
+            <li><a href="#" id="myCreditLink">My Credit</a></li>
+            <li><a href="#" id="transactionsLink">Transactions Summary</a></li>
+            <li><a href="#" id="signInLink">Sign in</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <p class="eyebrow">Welcome to Dreamland</p>
+        <h1>Your peaceful escape awaits.</h1>
+        <p>Relax, unwind, and reconnect in a place designed for comfort. Dreamland offers a warm, welcoming retreat surrounded by natural beauty and thoughtful hospitality.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="bookings.html">Plan Your Visit</a>
+          <a class="btn btn-outline" href="#about">Explore the Resort</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-image" role="img" aria-label="Resort view with pool and palm trees"></div>
+      <div class="about-text">
+        <p class="section-label">About Dreamland</p>
+        <h2 class="section-title">A place to slow down and feel at home.</h2>
+        <p>Dreamland is built around the simple pleasures of a good getaway &mdash; fresh air, comfortable spaces, and genuine care for every guest. Whether you're here for a weekend break, a family gathering, or a quiet retreat, we make it easy to settle in and enjoy the moment.</p>
+        <p>From peaceful mornings to relaxing evenings, every detail is meant to help you rest well and leave refreshed.</p>
+        <div class="about-highlights">
+          <div class="highlight">
+            <strong>Comfortable Stays</strong>
+            <span>Clean, cozy spaces made for rest.</span>
+          </div>
+          <div class="highlight">
+            <strong>Warm Hospitality</strong>
+            <span>Friendly service that makes you feel welcome.</span>
+          </div>
+          <div class="highlight">
+            <strong>Beautiful Setting</strong>
+            <span>A calm atmosphere close to nature.</span>
+          </div>
+          <div class="highlight">
+            <strong>Memorable Moments</strong>
+            <span>The perfect backdrop for your getaway.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="amenities" id="amenities">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-label">Amenities</p>
+        <h2 class="section-title">Everything you need for a relaxing stay.</h2>
+        <p class="section-lead">Enjoy the comforts and conveniences that make your time at Dreamland easy, refreshing, and memorable.</p>
+      </div>
+      <div class="amenity-grid">
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+          <h3>Cozy Accommodations</h3>
+          <p>Comfortable rooms designed to give you a restful night's sleep and a relaxing place to unwind.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M7 13V7a2 2 0 1 1 4 0v6"/><path d="M5 13h14"/></svg>
+          </div>
+          <h3>Refreshing Pool</h3>
+          <p>Take a dip, lounge by the water, and enjoy a cool break under the open sky.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4.5-2 7-5.5 7-10a7 7 0 1 0-14 0c0 4.5 2.5 8 7 10Z"/><path d="M9 12c0-1.7 1.3-3 3-3s3 1.3 3 3-1.3 3-3 3"/></svg>
+          </div>
+          <h3>Scenic Surroundings</h3>
+          <p>Soak in the natural beauty around the resort, perfect for quiet walks and peaceful moments.</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a3 3 0 1 1 0 6h-1"/><path d="M3 8h14v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z"/><path d="M6 3v2"/><path d="M10 3v2"/><path d="M14 3v2"/></svg>
+          </div>
+          <h3>Food &amp; Refreshments</h3>
+          <p>Enjoy satisfying meals and drinks to complete your resort experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="experience" id="experience">
+    <div class="experience-grid">
+      <div class="experience-image" role="img" aria-label="Relaxing resort poolside view"></div>
+      <div class="experience-content">
+        <p class="section-label">The Dreamland Experience</p>
+        <h2 class="section-title">Make time for the moments that matter.</h2>
+        <p>Whether it's a family celebration, a weekend with friends, or a quiet solo escape, Dreamland gives you the space to relax and enjoy. Come for the calm, stay for the comfort, and leave with memories worth keeping.</p>
+        <a class="btn btn-primary" href="bookings.html">Inquire Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Plan your stay at Dreamland.</h2>
+        <p class="section-lead">Have a question or ready to book? Reach out and we'll be happy to help you plan your visit.</p>
+        <div class="contact-note">
+          <strong>Tip:</strong> You can replace the placeholder contact details below with your resort's real phone number, email, and address.
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <p><a href="tel:072-492-7020">072-492 7020</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" fill="none" stroke="none"/><path d="M4 6h16v12H4z"/><path d="m22 6-10 7L2 6"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:admin@dreamland.com">admin@dreamland.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-5.4 7-11.2A7 7 0 0 0 5 10.8C5 16.6 12 22 12 22Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>Burgersfort<br>Limpopo Province</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <h4>Hours</h4>
+            <p>24/7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="credit-overlay" id="creditOverlay" aria-hidden="true">
+    <aside class="credit-drawer" role="dialog" aria-modal="true" aria-labelledby="creditDrawerTitle">
+      <div class="credit-drawer-header">
+        <h2 id="creditDrawerTitle">My Credit</h2>
+        <button type="button" class="credit-close" id="creditClose" aria-label="Close My Credit">&times;</button>
+      </div>
+      <div class="credit-balance-card">
+        <span>Credit balance</span>
+        <strong id="creditBalance">Loading...</strong>
+      </div>
+      <button type="button" class="btn btn-primary credit-topup-button" id="creditTopupButton" aria-expanded="false" aria-controls="creditTopupOptions">Top Up</button>
+      <div class="credit-topup-options" id="creditTopupOptions" aria-label="Top-up options">
+        <button type="button" class="credit-method brand-eazyload"><span class="voucher-logo">Easy<span>load</span></span></button>
+        <button type="button" class="credit-method brand-1foryou"><span class="voucher-logo">1<span>ForYou</span></span></button>
+        <button type="button" class="credit-method brand-ott"><span class="voucher-logo"><img src="https://ottvoucher.com/wp-content/uploads/elementor/thumbs/OTT-Voucher-logo-dark-100h-qw15opzgjbli683dq3ew7pls0y3su6gvj4xkximj28.png" alt="OTT Voucher"></span></button>
+        <button type="button" class="credit-method brand-bluvoucher"><span class="voucher-logo">Blu<span>Voucher</span></span></button>
+        <button type="button" class="credit-method brand-kazang"><span class="voucher-logo">Ka<span>zang</span></span></button>
+        <button type="button" class="credit-method brand-zapper"><span class="voucher-logo"><img src="https://www.zapper.com/wp-content/uploads/2023/08/cropped-cropped-Group-1202.png" alt="Zapper"></span></button>
+      </div>
+      <form class="credit-pin-entry" id="creditPinForm" hidden>
+        <h3 id="creditPinTitle">Enter voucher PIN</h3>
+        <label for="creditPin">Recharge PIN</label>
+        <input id="creditPin" name="pin" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+        <button type="submit" class="btn btn-primary credit-pin-submit">Continue</button>
+        <p class="credit-pin-status" id="creditPinStatus" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Dreamland</div>
+          <p class="footer-about">A peaceful escape where comfort, nature, and warm hospitality come together.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:072-492-7020">072-492 7020</a></li>
+            <li><a href="mailto:admin@dreamland.com">admin@dreamland.com</a></li>
+            <li><span style="color:#aebbb9; font-size:0.94rem;">Burgersfort, Limpopo Province</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Dreamland. All rights reserved.</span>
+        <span>Your peaceful escape awaits.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sign-in-modal" id="signInModal" aria-hidden="true">
+    <section class="sign-in-dialog" role="dialog" aria-modal="true" aria-labelledby="signInTitle" aria-describedby="signInIntro">
+      <button class="sign-in-close" id="signInClose" type="button" aria-label="Close sign-in form">&times;</button>
+      <h2 id="signInTitle">Sign in</h2>
+      <p class="sign-in-intro" id="signInIntro">Enter your account details to continue.</p>
+      <form id="signInForm">
+        <div class="sign-in-field">
+          <label for="signInEmail">Email address</label>
+          <input id="signInEmail" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="sign-in-field">
+          <label for="signInPassword">Password</label>
+          <input id="signInPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="sign-in-actions">
+          <button class="btn btn-primary sign-in-submit" type="submit">Sign in</button>
+          <a class="sign-in-secondary" href="#" id="registerLink">Register</a>
+        </div>
+        <a class="forgot-password-link" href="#" id="forgotPasswordLink">Forgot password?</a>
+        <p class="sign-in-status" id="signInStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="sign-in-modal" id="registerModal" aria-hidden="true">
+    <section class="sign-in-dialog register-dialog" role="dialog" aria-modal="true" aria-labelledby="registerTitle" aria-describedby="registerIntro">
+      <button class="sign-in-close" id="registerClose" type="button" aria-label="Close registration form">&times;</button>
+      <h2 id="registerTitle">Create an account</h2>
+      <p class="sign-in-intro" id="registerIntro">Register to manage your resort bookings.</p>
+      <form id="registerForm">
+        <div class="sign-in-field">
+          <label for="registerName">Full name</label>
+          <input id="registerName" name="fullName" type="text" autocomplete="name" required>
+        </div>
+        <div class="sign-in-field">
+          <label for="registerEmail">Email address</label>
+          <input id="registerEmail" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="sign-in-field">
+          <label for="registerPhone">Cell number</label>
+          <input id="registerPhone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="sign-in-field">
+          <label for="registerPassword">Password</label>
+          <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="sign-in-field">
+          <label for="registerPasswordConfirm">Confirm password</label>
+          <input id="registerPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="sign-in-field" id="verificationCodeField" hidden>
+          <label for="verificationCode">Enter a code</label>
+          <input id="verificationCode" name="verificationCode" type="text" autocomplete="one-time-code" maxlength="5" pattern="[A-Z0-9]{5}" aria-describedby="verificationCodeHint" disabled>
+          <small id="verificationCodeHint">Enter the 5-character code sent to your email.</small>
+        </div>
+        <a class="forgot-password-link" href="#" id="resendVerificationCode" hidden>Resend code</a>
+        <div class="sign-in-actions">
+          <button class="btn btn-primary sign-in-submit" type="submit">Register</button>
+          <a class="sign-in-secondary" href="#" id="backToSignIn">Sign in</a>
+        </div>
+        <p class="sign-in-status" id="registerStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="sign-in-modal" id="forgotPasswordModal" aria-hidden="true">
+    <section class="sign-in-dialog" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle" aria-describedby="forgotPasswordIntro">
+      <button class="sign-in-close" id="forgotPasswordClose" type="button" aria-label="Close password recovery form">&times;</button>
+      <h2 id="forgotPasswordTitle">Recover your password</h2>
+      <p class="sign-in-intro" id="forgotPasswordIntro">Choose how you would like to receive password recovery instructions.</p>
+      
+      <!-- Step 1: Request reset -->
+      <form id="forgotPasswordRequestForm">
+        <div class="sign-in-field">
+          <label for="recoveryMethod">Recovery method</label>
+          <select id="recoveryMethod" name="method">
+            <option value="email">Email</option>
+          </select>
+        </div>
+        <div class="sign-in-field">
+          <label for="recoveryContact" id="recoveryContactLabel">Email address</label>
+          <input id="recoveryContact" name="contact" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <button class="btn btn-primary sign-in-submit" type="submit">Continue</button>
+        <p class="sign-in-status" id="forgotPasswordStatus" role="status" aria-live="polite"></p>
+      </form>
+      
+      <!-- Step 2: Reset password -->
+      <form id="forgotPasswordResetForm" hidden>
+        <div class="sign-in-field">
+          <label for="resetCode">Reset code</label>
+          <input id="resetCode" name="code" type="text" autocomplete="one-time-code" maxlength="5" pattern="[A-Z0-9]{5}" placeholder="Enter the 5-character code" required>
+          <small>Enter the 5-character code sent to your email</small>
+        </div>
+        <div class="sign-in-field">
+          <label for="newPassword">New password</label>
+          <input id="newPassword" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="sign-in-field">
+          <label for="confirmNewPassword">Confirm new password</label>
+          <input id="confirmNewPassword" name="passwordConfirm" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <button class="btn btn-primary sign-in-submit" type="submit">Reset Password</button>
+        <button class="btn btn-secondary sign-in-secondary" type="button" id="backToRequest">Back</button>
+        <p class="sign-in-status" id="resetPasswordStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var creditLink = document.getElementById('myCreditLink');
+      var creditOverlay = document.getElementById('creditOverlay');
+      var creditClose = document.getElementById('creditClose');
+      var topupButton = document.getElementById('creditTopupButton');
+      var topupOptions = document.getElementById('creditTopupOptions');
+      var pinForm = document.getElementById('creditPinForm');
+      var pinTitle = document.getElementById('creditPinTitle');
+      var pinInput = document.getElementById('creditPin');
+      var pinStatus = document.getElementById('creditPinStatus');
+      var creditBalance = document.getElementById('creditBalance');
+      var accountMenu = document.getElementById('accountMenu');
+      var accountToggle = document.getElementById('accountToggle');
+      if (!creditLink || !creditOverlay) return;
+
+      function refreshCreditBalance() {
+        if (!creditBalance) return;
+        creditBalance.textContent = 'Loading...';
+        fetch('/api/credit', { credentials: 'same-origin', cache: 'no-store' })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (response.status === 401) {
+                creditBalance.textContent = 'Sign in to view';
+                return;
+              }
+              if (!response.ok) throw new Error(data.error || 'Could not load credit balance.');
+              creditBalance.textContent = 'ZAR ' + (data.creditBalanceCents / 100).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+              });
+            });
+          })
+          .catch(function (error) {
+            console.error(error);
+            creditBalance.textContent = 'Balance unavailable';
+          });
+      }
+
+      function openCreditDrawer() {
+        refreshCreditBalance();
+        creditOverlay.classList.add('open');
+        creditOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        window.setTimeout(function () { if (creditClose) creditClose.focus(); }, 80);
+      }
+
+      function closeCreditDrawer() {
+        creditOverlay.classList.remove('open');
+        creditOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (creditLink) creditLink.focus();
+      }
+
+      creditLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        openCreditDrawer();
+      });
+      refreshCreditBalance();
+      if (creditClose) creditClose.addEventListener('click', closeCreditDrawer);
+      creditOverlay.addEventListener('click', function (event) {
+        if (event.target === creditOverlay) closeCreditDrawer();
+      });
+      if (topupButton && topupOptions) {
+        topupButton.addEventListener('click', function () {
+          var isOpen = topupOptions.classList.toggle('open');
+          topupButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
+      topupOptions.querySelectorAll('.credit-method').forEach(function (method) {
+        method.addEventListener('click', function () {
+          topupOptions.querySelectorAll('.credit-method').forEach(function (item) {
+            item.classList.remove('selected');
+          });
+          method.classList.add('selected');
+          pinForm.hidden = false;
+          pinTitle.textContent = 'Enter ' + method.textContent.trim() + ' recharge PIN';
+          pinInput.value = '';
+          pinStatus.textContent = '';
+          window.setTimeout(function () { pinInput.focus(); }, 0);
+        });
+      });
+      if (pinForm) {
+        pinForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!pinForm.checkValidity()) {
+            pinForm.reportValidity();
+            return;
+          }
+          pinInput.value = '';
+          pinStatus.textContent = 'Voucher redemption is not connected yet. Your PIN was not sent or saved.';
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && creditOverlay.classList.contains('open')) closeCreditDrawer();
+      });
+    })();
+  </script>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var links = document.getElementById('navLinks');
+      var accountMenu = document.getElementById('accountMenu');
+      var accountToggle = document.getElementById('accountToggle');
+      var signInLink = document.getElementById('signInLink');
+      var signInModal = document.getElementById('signInModal');
+      var signInClose = document.getElementById('signInClose');
+      var signInForm = document.getElementById('signInForm');
+      var signInStatus = document.getElementById('signInStatus');
+      var forgotPasswordLink = document.getElementById('forgotPasswordLink');
+      var forgotPasswordModal = document.getElementById('forgotPasswordModal');
+      var forgotPasswordClose = document.getElementById('forgotPasswordClose');
+      var forgotPasswordRequestForm = document.getElementById('forgotPasswordRequestForm');
+      var forgotPasswordResetForm = document.getElementById('forgotPasswordResetForm');
+      var forgotPasswordStatus = document.getElementById('forgotPasswordStatus');
+      var resetPasswordStatus = document.getElementById('resetPasswordStatus');
+      var recoveryMethod = document.getElementById('recoveryMethod');
+      var recoveryContact = document.getElementById('recoveryContact');
+      var recoveryContactLabel = document.getElementById('recoveryContactLabel');
+      var backToRequest = document.getElementById('backToRequest');
+      var registerLink = document.getElementById('registerLink');
+      var registerModal = document.getElementById('registerModal');
+      var registerClose = document.getElementById('registerClose');
+      var registerForm = document.getElementById('registerForm');
+      var registerStatus = document.getElementById('registerStatus');
+      var verificationCodeField = document.getElementById('verificationCodeField');
+      var verificationCodeInput = document.getElementById('verificationCode');
+      var resendVerificationCode = document.getElementById('resendVerificationCode');
+      var backToSignIn = document.getElementById('backToSignIn');
+      if (!toggle || !links) return;
+
+      toggle.addEventListener('click', function () {
+        var isOpen = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // Close menu when a link is clicked (mobile)
+      links.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          if (accountMenu) accountMenu.classList.remove('open');
+          if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      if (accountMenu && accountToggle) {
+        accountToggle.addEventListener('click', function () {
+          var isOpen = accountMenu.classList.toggle('open');
+          accountToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', function (event) {
+          if (!accountMenu.contains(event.target)) {
+            accountMenu.classList.remove('open');
+            accountToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            accountMenu.classList.remove('open');
+            accountToggle.setAttribute('aria-expanded', 'false');
+            accountToggle.focus();
+          }
+        });
+      }
+
+      if (signInLink && signInModal && signInClose && signInForm && signInStatus) {
+        var closeSignIn = function () {
+          signInModal.classList.remove('open');
+          signInModal.setAttribute('aria-hidden', 'true');
+          signInStatus.textContent = '';
+          if (accountToggle) accountToggle.focus();
+          else signInLink.focus();
+        };
+
+        var closeForgotPassword = function () {
+          forgotPasswordModal.classList.remove('open');
+          forgotPasswordModal.setAttribute('aria-hidden', 'true');
+          forgotPasswordStatus.textContent = '';
+          resetPasswordStatus.textContent = '';
+          forgotPasswordRequestForm.reset();
+          forgotPasswordResetForm.reset();
+          forgotPasswordRequestForm.hidden = false;
+          forgotPasswordResetForm.hidden = true;
+          recoveryContact.type = 'email';
+          recoveryContact.autocomplete = 'email';
+          recoveryContact.placeholder = 'you@example.com';
+          recoveryContactLabel.textContent = 'Email address';
+          signInModal.classList.add('open');
+          signInModal.setAttribute('aria-hidden', 'false');
+          window.setTimeout(function () {
+            forgotPasswordLink.focus();
+          }, 0);
+        };
+
+        signInLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          signInModal.classList.add('open');
+          signInModal.setAttribute('aria-hidden', 'false');
+          if (accountMenu) accountMenu.classList.remove('open');
+          if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+          window.setTimeout(function () {
+            document.getElementById('signInEmail').focus();
+          }, 0);
+        });
+
+        signInClose.addEventListener('click', closeSignIn);
+        signInModal.addEventListener('click', function (event) {
+          if (event.target === signInModal) closeSignIn();
+        });
+        signInForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          var submitButton = signInForm.querySelector('button[type="submit"]');
+          if (submitButton) submitButton.disabled = true;
+          signInStatus.textContent = 'Signing in...';
+          fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: document.getElementById('signInEmail').value.trim(),
+              password: document.getElementById('signInPassword').value
+            })
+          }).then(function (response) {
+            return response.json().then(function (result) {
+              if (!response.ok) throw new Error(result.error || 'Sign-in could not be completed.');
+              return result;
+            });
+          }).then(function (result) {
+            if (result && (result.isAdmin || result.role === 'admin')) {
+              window.location.assign(result.redirectTo || 'admin.html');
+              return;
+            }
+            var searchParams = new URLSearchParams(window.location.search);
+            var destination = searchParams.get('cartSignIn') === '1'
+              ? 'bookings.html?cart=1'
+              : searchParams.get('bookingsSignIn') === '1'
+                ? 'bookings.html?bookings=1'
+                : 'user_menu.html';
+            window.location.assign(destination);
+          }).catch(function (error) {
+            signInStatus.textContent = error.message === 'Failed to fetch'
+              ? 'Could not reach the sign-in server. Please try again later.'
+              : (error.message || 'Sign-in could not be completed. Please try again.');
+            if (submitButton) submitButton.disabled = false;
+          });
+        });
+        if (forgotPasswordLink) {
+          forgotPasswordLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            if (!forgotPasswordModal) {
+              signInStatus.textContent = 'Password recovery is not available yet because authentication has not been connected.';
+              return;
+            }
+            signInModal.classList.remove('open');
+            signInModal.setAttribute('aria-hidden', 'true');
+            signInStatus.textContent = '';
+            forgotPasswordRequestForm.reset();
+            forgotPasswordResetForm.reset();
+            forgotPasswordRequestForm.hidden = false;
+            forgotPasswordResetForm.hidden = true;
+          forgotPasswordStatus.textContent = '';
+          resetPasswordStatus.textContent = '';
+          forgotPasswordModal.classList.add('open');
+          forgotPasswordModal.setAttribute('aria-hidden', 'false');
+          window.setTimeout(function () {
+            recoveryMethod.focus();
+          }, 0);
+          });
+        }
+        if (forgotPasswordModal && forgotPasswordClose && forgotPasswordRequestForm && forgotPasswordStatus) {
+          forgotPasswordClose.addEventListener('click', closeForgotPassword);
+          forgotPasswordModal.addEventListener('click', function (event) {
+            if (event.target === forgotPasswordModal) closeForgotPassword();
+          });
+          forgotPasswordRequestForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var submitButton = forgotPasswordRequestForm.querySelector('button[type="submit"]');
+            if (submitButton) submitButton.disabled = true;
+            forgotPasswordStatus.textContent = 'Sending recovery instructions...';
+            
+            var email = recoveryContact.value.trim();
+            
+            fetch('/api/password-reset/request', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                method: 'email',
+                email: email
+              })
+            }).then(function (response) {
+              return response.json().then(function (result) {
+                if (!response.ok) throw new Error(result.error || 'Could not send recovery instructions.');
+                return result;
+              });
+            }).then(function (result) {
+              forgotPasswordStatus.textContent = result.message;
+              if (result.resetCode) {
+                // For testing when email is not configured: show the code
+                forgotPasswordStatus.textContent += ' Code: ' + result.resetCode;
+              }
+              // Switch to reset form
+              forgotPasswordRequestForm.hidden = true;
+              forgotPasswordResetForm.hidden = false;
+              window.setTimeout(function () {
+                document.getElementById('resetCode').focus();
+              }, 0);
+            }).catch(function (error) {
+              forgotPasswordStatus.textContent = error.message || 'Could not send recovery instructions. Please try again.';
+              if (submitButton) submitButton.disabled = false;
+            });
+          });
+          
+          if (backToRequest) {
+            backToRequest.addEventListener('click', function () {
+              forgotPasswordResetForm.hidden = true;
+              forgotPasswordRequestForm.hidden = false;
+              resetPasswordStatus.textContent = '';
+              window.setTimeout(function () {
+                recoveryMethod.focus();
+              }, 0);
+            });
+          }
+          
+          if (forgotPasswordResetForm && resetPasswordStatus) {
+            forgotPasswordResetForm.addEventListener('submit', function (event) {
+              event.preventDefault();
+              var submitButton = forgotPasswordResetForm.querySelector('button[type="submit"]');
+              if (submitButton) submitButton.disabled = true;
+              resetPasswordStatus.textContent = 'Resetting password...';
+              
+              var newPassword = document.getElementById('newPassword').value;
+              var confirmPassword = document.getElementById('confirmNewPassword').value;
+              var resetCode = document.getElementById('resetCode').value.trim().toUpperCase();
+              
+              if (newPassword !== confirmPassword) {
+                resetPasswordStatus.textContent = 'Passwords do not match.';
+                if (submitButton) submitButton.disabled = false;
+                return;
+              }
+              
+              fetch('/api/password-reset/confirm', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  code: resetCode,
+                  password: newPassword
+                })
+              }).then(function (response) {
+                return response.json().then(function (result) {
+                  if (!response.ok) throw new Error(result.error || 'Could not reset password.');
+                  return result;
+                });
+              }).then(function (result) {
+                resetPasswordStatus.textContent = result.message;
+                window.setTimeout(function () {
+                  closeForgotPassword();
+                  signInStatus.textContent = 'Password reset successful. Please sign in with your new password.';
+                }, 2000);
+              }).catch(function (error) {
+                resetPasswordStatus.textContent = error.message || 'Could not reset password. Please try again.';
+                if (submitButton) submitButton.disabled = false;
+              });
+            });
+          }
+        }
+        if (registerLink) {
+          registerLink.addEventListener('click', function (event) {
+            event.preventDefault();
+            if (!registerModal) {
+              signInStatus.textContent = 'Registration is not available yet because authentication has not been connected.';
+              return;
+            }
+            signInModal.classList.remove('open');
+            signInModal.setAttribute('aria-hidden', 'true');
+            signInStatus.textContent = '';
+            registerForm.reset();
+            verificationCodeField.hidden = true;
+            verificationCodeInput.disabled = true;
+            verificationCodeInput.required = false;
+            resendVerificationCode.hidden = true;
+            var registerSubmitButton = registerForm.querySelector('button[type="submit"]');
+            registerSubmitButton.textContent = 'Register';
+            registerSubmitButton.disabled = false;
+            registerModal.classList.add('open');
+            registerModal.setAttribute('aria-hidden', 'false');
+            window.setTimeout(function () {
+              document.getElementById('registerName').focus();
+            }, 0);
+          });
+        }
+        if (registerModal && registerClose && registerForm && registerStatus) {
+          var closeRegister = function () {
+            registerModal.classList.remove('open');
+            registerModal.setAttribute('aria-hidden', 'true');
+            registerStatus.textContent = '';
+            registerForm.reset();
+            verificationCodeField.hidden = true;
+            verificationCodeInput.disabled = true;
+            verificationCodeInput.required = false;
+            resendVerificationCode.hidden = true;
+            var registerSubmitButton = registerForm.querySelector('button[type="submit"]');
+            registerSubmitButton.textContent = 'Register';
+            registerSubmitButton.disabled = false;
+            signInModal.classList.add('open');
+            signInModal.setAttribute('aria-hidden', 'false');
+            window.setTimeout(function () {
+              if (registerLink) registerLink.focus();
+            }, 0);
+          };
+
+          registerClose.addEventListener('click', closeRegister);
+          registerModal.addEventListener('click', function (event) {
+            if (event.target === registerModal) closeRegister();
+          });
+          if (backToSignIn) {
+            backToSignIn.addEventListener('click', function (event) {
+              event.preventDefault();
+              closeRegister();
+            });
+          }
+          registerForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var password = document.getElementById('registerPassword');
+            var passwordConfirm = document.getElementById('registerPasswordConfirm');
+            if (password.value !== passwordConfirm.value) {
+              registerStatus.textContent = 'The passwords do not match.';
+              passwordConfirm.focus();
+              return;
+            }
+            var submitButton = registerForm.querySelector('button[type="submit"]');
+            var isVerifying = !verificationCodeField.hidden;
+            var submissionComplete = false;
+            if (submitButton) submitButton.disabled = true;
+            registerStatus.textContent = isVerifying ? 'Checking your code...' : 'Sending verification code...';
+            var registrationData = {
+              fullName: document.getElementById('registerName').value.trim(),
+              email: document.getElementById('registerEmail').value.trim(),
+              phone: document.getElementById('registerPhone').value.trim(),
+              password: password.value
+            };
+            if (isVerifying) {
+              registrationData.verificationCode = verificationCodeInput.value.trim();
+            }
+            fetch('/api/register', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(registrationData)
+            }).then(function (response) {
+              return response.json().then(function (result) {
+                if (!response.ok) throw new Error(result.error || 'Registration could not be completed.');
+                return result;
+              });
+            }).then(function (result) {
+              registerStatus.textContent = result.message;
+              if (result.stage === 'code_sent') {
+                verificationCodeField.hidden = false;
+                verificationCodeInput.disabled = false;
+                verificationCodeInput.required = true;
+                resendVerificationCode.hidden = false;
+                submitButton.textContent = 'Verify email';
+                verificationCodeInput.focus();
+              } else if (result.stage === 'verified') {
+                submissionComplete = true;
+                submitButton.textContent = 'Verified';
+                resendVerificationCode.hidden = true;
+                verificationCodeField.hidden = true;
+                verificationCodeInput.disabled = true;
+                verificationCodeInput.required = false;
+              }
+            }).catch(function (error) {
+              registerStatus.textContent = error.message === 'Failed to fetch'
+                ? 'Could not reach the registration server. Please try again later.'
+                : (error.message || 'Registration could not be completed. Please try again.');
+            }).finally(function () {
+              if (submitButton) submitButton.disabled = submissionComplete;
+            });
+          });
+          verificationCodeInput.addEventListener('input', function () {
+            verificationCodeInput.value = verificationCodeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+          });
+          resendVerificationCode.addEventListener('click', function (event) {
+            event.preventDefault();
+            verificationCodeField.hidden = true;
+            verificationCodeInput.disabled = true;
+            verificationCodeInput.required = false;
+            verificationCodeInput.value = '';
+            resendVerificationCode.hidden = true;
+            registerForm.querySelector('button[type="submit"]').textContent = 'Register';
+            registerForm.requestSubmit();
+          });
+        }
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && forgotPasswordModal && forgotPasswordModal.classList.contains('open')) {
+            closeForgotPassword();
+          } else if (event.key === 'Escape' && signInModal.classList.contains('open')) {
+            closeSignIn();
+          } else if (event.key === 'Escape' && registerModal && registerModal.classList.contains('open')) {
+            closeRegister();
+          } else if (event.key === 'Tab' && (signInModal.classList.contains('open') || (registerModal && registerModal.classList.contains('open')) || (forgotPasswordModal && forgotPasswordModal.classList.contains('open')))) {
+            var activeModal = forgotPasswordModal && forgotPasswordModal.classList.contains('open') ? forgotPasswordModal : (registerModal && registerModal.classList.contains('open') ? registerModal : signInModal);
+            var focusable = activeModal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]');
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
+      }
+      var pageParams = new URLSearchParams(window.location.search);
+      if ((pageParams.get('cartSignIn') === '1' || pageParams.get('bookingsSignIn') === '1' || pageParams.get('adminSignIn') === '1') && signInLink) {
+        signInLink.click();
+      }
+    })();
+  </script>
+
+  <div class="profile-overlay" id="profileOverlay" aria-hidden="true">
+    <aside class="profile-drawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle">
+      <div class="profile-drawer-header">
+        <h2 id="profileDrawerTitle">My Profile</h2>
+        <button type="button" class="profile-close" id="profileClose" aria-label="Close Profile">&times;</button>
+      </div>
+      <div class="profile-user-info">
+        <div class="profile-avatar">
+          <img src="https://ui-avatars.com/api/?name=User&background=2f7d7a&color=fff&size=80" alt="Profile" id="profileAvatar">
+        </div>
+        <div class="profile-user-details">
+          <h3 id="profileName">Loading...</h3>
+          <p id="profileEmail">Loading...</p>
+        </div>
+      </div>
+      <div class="profile-menu">
+        <button type="button" class="profile-menu-item" id="changePhotoBtn">
+          <span class="profile-menu-icon">📷</span>
+          <span class="profile-menu-text">Change photo</span>
+          <span class="profile-menu-arrow">&rsaquo;</span>
+        </button>
+        <button type="button" class="profile-menu-item" id="changeCredentialsBtn">
+          <span class="profile-menu-icon">🔑</span>
+          <span class="profile-menu-text">Change my credentials</span>
+          <span class="profile-menu-arrow">&rsaquo;</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="transactions-overlay" id="transactionsOverlay" aria-hidden="true">
+    <aside class="transactions-drawer" role="dialog" aria-modal="true" aria-labelledby="transactionsDrawerTitle">
+      <div class="transactions-drawer-header">
+        <h2 id="transactionsDrawerTitle">Transactions Summary</h2>
+        <button type="button" class="transactions-close" id="transactionsClose" aria-label="Close Transactions">&times;</button>
+      </div>
+      <div class="transactions-list" id="transactionsList">
+        <div class="transactions-empty">
+          <p>Loading transactions...</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      // Profile Drawer
+      var profileOverlay = document.getElementById('profileOverlay');
+      var profileClose = document.getElementById('profileClose');
+      var profileLink = document.getElementById('profileLink');
+      var signOutBtn = document.getElementById('signOutBtn');
+      var changePhotoBtn = document.getElementById('changePhotoBtn');
+      var changeCredentialsBtn = document.getElementById('changeCredentialsBtn');
+
+      function openProfile() {
+        if (!profileOverlay) return;
+        profileOverlay.classList.add('open');
+        profileOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        loadProfileData();
+      }
+
+      function closeProfile() {
+        if (!profileOverlay) return;
+        profileOverlay.classList.remove('open');
+        profileOverlay.setAttribute('aria-hidden', 'true');
+        if (!document.querySelector('.modal-overlay.open, .credit-overlay.open, .cart-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function loadProfileData() {
+        var profileName = document.getElementById('profileName');
+        var profileEmail = document.getElementById('profileEmail');
+        var profileAvatar = document.getElementById('profileAvatar');
+
+        fetch('/api/user', { credentials: 'same-origin' })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (!response.ok) throw new Error(data.error || 'Could not load profile');
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (profileName) profileName.textContent = data.fullName || 'User';
+            if (profileEmail) profileEmail.textContent = data.email || 'N/A';
+            if (profileAvatar && data.fullName) {
+              profileAvatar.src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.fullName) + '&background=2f7d7a&color=fff&size=80';
+            }
+          })
+          .catch(function (error) {
+            if (profileName) profileName.textContent = 'User';
+            if (profileEmail) profileEmail.textContent = 'Error loading';
+          });
+      }
+
+      if (profileLink) {
+        profileLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          openProfile();
+        });
+      }
+
+      if (profileClose) {
+        profileClose.addEventListener('click', closeProfile);
+      }
+
+      if (profileOverlay) {
+        profileOverlay.addEventListener('click', function (event) {
+          if (event.target === profileOverlay) closeProfile();
+        });
+      }
+
+      // Transactions Drawer
+      var transactionsOverlay = document.getElementById('transactionsOverlay');
+      var transactionsClose = document.getElementById('transactionsClose');
+      var transactionsLink = document.getElementById('transactionsLink');
+      var transactionsList = document.getElementById('transactionsList');
+
+      function openTransactions() {
+        if (!transactionsOverlay) return;
+        transactionsOverlay.classList.add('open');
+        transactionsOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        if (accountMenu) accountMenu.classList.remove('open');
+        if (accountToggle) accountToggle.setAttribute('aria-expanded', 'false');
+        loadTransactions();
+      }
+
+      function closeTransactions() {
+        if (!transactionsOverlay) return;
+        transactionsOverlay.classList.remove('open');
+        transactionsOverlay.setAttribute('aria-hidden', 'true');
+        if (!document.querySelector('.modal-overlay.open, .credit-overlay.open, .cart-overlay.open, .profile-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function loadTransactions() {
+        if (!transactionsList) return;
+        transactionsList.innerHTML = '<div class="transactions-empty"><p>Loading transactions...</p></div>';
+
+        fetch('/api/transactions', { credentials: 'same-origin' })
+          .then(function (response) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
+              if (!response.ok) throw new Error(data.error || 'Could not load transactions');
+              return data;
+            });
+          })
+          .then(function (data) {
+            if (!data.transactions || data.transactions.length === 0) {
+              transactionsList.innerHTML = '<div class="transactions-empty"><p>No transactions yet.</p></div>';
+              return;
+            }
+
+            var html = '';
+            data.transactions.forEach(function (tx) {
+              var date = new Date(tx.createdAt);
+              var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+              var dayName = dayNames[date.getDay()];
+              var dateStr = date.toLocaleDateString('en-ZA', { year: 'numeric', month: 'short', day: '2-digit' });
+              var timeStr = date.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', hour12: true });
+              var amountStr = (tx.amountCents / 100).toFixed(2);
+              var amountClass = tx.type === 'recharge' || tx.type === 'refund' ? 'positive' : 'negative';
+              var amountPrefix = tx.type === 'recharge' || tx.type === 'refund' ? '+' : '-';
+
+              html += '<div class="transaction-item">';
+              html += '<div class="transaction-header">';
+              html += '<span class="transaction-type ' + tx.type + '">' + tx.type + '</span>';
+              html += '<span class="transaction-amount ' + amountClass + '">' + amountPrefix + 'R' + amountStr + '</span>';
+              html += '</div>';
+              html += '<div class="transaction-details">';
+              html += '<div class="transaction-detail"><label>Date</label><span>' + dateStr + '</span></div>';
+              html += '<div class="transaction-detail"><label>Time</label><span>' + timeStr + '</span></div>';
+              html += '<div class="transaction-detail"><label>Day</label><span>' + dayName + '</span></div>';
+              html += '<div class="transaction-detail"><label>Ref</label><span class="transaction-reference">' + tx.reference + '</span></div>';
+              html += '</div>';
+              if (tx.description) {
+                html += '<div class="transaction-description">' + tx.description + '</div>';
+              }
+              html += '</div>';
+            });
+
+            transactionsList.innerHTML = html;
+          })
+          .catch(function (error) {
+            transactionsList.innerHTML = '<div class="transactions-empty"><p>Error loading transactions.</p></div>';
+          });
+      }
+
+      if (transactionsLink) {
+        transactionsLink.addEventListener('click', function (event) {
+          event.preventDefault();
+          openTransactions();
+        });
+      }
+
+      if (transactionsClose) {
+        transactionsClose.addEventListener('click', closeTransactions);
+      }
+
+      if (transactionsOverlay) {
+        transactionsOverlay.addEventListener('click', function (event) {
+          if (event.target === transactionsOverlay) closeTransactions();
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && transactionsOverlay && transactionsOverlay.classList.contains('open')) {
+          closeTransactions();
+        }
+      });
+
+      if (changePhotoBtn) {
+        changePhotoBtn.addEventListener('click', function () {
+          alert('Photo upload feature coming soon!');
+        });
+      }
+
+      if (changeCredentialsBtn) {
+        changeCredentialsBtn.addEventListener('click', function () {
+          alert('Change credentials feature coming soon!');
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && profileOverlay && profileOverlay.classList.contains('open')) {
+          closeProfile();
+        }
+      });
+    })();
+  </script>
+  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
+    <section class="gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+      <div class="gallery-header">
+        <div>
+          <h2 id="galleryTitle">Dreamland Gallery</h2>
+          <p>Explore our resort pool, accommodations, grounds, and dining spaces.</p>
+        </div>
+        <button class="gallery-close" id="closeGallery" type="button" aria-label="Close gallery">&times;</button>
+      </div>
+      <div class="gallery-filters" id="galleryFilters">
+        <button type="button" class="gallery-filter-btn active" data-gallery-filter="all">All</button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="pool">Pool &amp; Grounds</button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="rooms">Rooms &amp; Suites</button>
+        <button type="button" class="gallery-filter-btn" data-gallery-filter="dining">Dining &amp; Lounge</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <button type="button" class="gallery-card" data-category="pool" data-title="Infinity Poolside Escape — Relax under palm trees and open skies">
+          <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80" alt="Resort swimming pool and loungers" loading="lazy">
+          <div class="gallery-card-caption">Infinity Poolside Escape<span>Pool &amp; Grounds</span></div>
+        </button>
+        <button type="button" class="gallery-card" data-category="pool" data-title="Sunlit Resort Courtyard — Lush gardens surrounding the main retreat">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Resort courtyard with pool and palm trees" loading="lazy">
+          <div class="gallery-card-caption">Sunlit Resort Courtyard<span>Pool &amp; Grounds</span></div>
+        </button>
+        <button type="button" class="gallery-card" data-category="rooms" data-title="Deluxe Garden Suite — Bright, calm interiors crafted for deep rest">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Bright luxury resort bedroom suite" loading="lazy">
+          <div class="gallery-card-caption">Deluxe Garden Suite<span>Rooms &amp; Suites</span></div>
+        </button>
+        <button type="button" class="gallery-card" data-category="rooms" data-title="Private Villa Terrace — Cozy seating overlooking tranquil greenery">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Comfortable hotel suite interior" loading="lazy">
+          <div class="gallery-card-caption">Private Villa Terrace<span>Rooms &amp; Suites</span></div>
+        </button>
+        <button type="button" class="gallery-card" data-category="dining" data-title="Lakeside Dining Deck — Fresh seasonal meals and sunset refreshments">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Warm resort restaurant dining room" loading="lazy">
+          <div class="gallery-card-caption">Lakeside Dining Deck<span>Dining &amp; Lounge</span></div>
+        </button>
+        <button type="button" class="gallery-card" data-category="dining" data-title="Evening Lounge &amp; Bar — Unwind with handcrafted drinks at dusk">
+          <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80" alt="Resort evening lounge overlooking water" loading="lazy">
+          <div class="gallery-card-caption">Evening Lounge &amp; Bar<span>Dining &amp; Lounge</span></div>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+    <div class="gallery-lightbox-inner">
+      <button type="button" class="gallery-lightbox-close" id="closeGalleryLightbox" aria-label="Close photo preview">&times;</button>
+      <img id="galleryLightboxImg" src="" alt="">
+      <p class="gallery-lightbox-caption" id="galleryLightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('openGallery');
+      var modal = document.getElementById('galleryModal');
+      var closeBtn = document.getElementById('closeGallery');
+      var filters = document.getElementById('galleryFilters');
+      var grid = document.getElementById('galleryGrid');
+      var lightbox = document.getElementById('galleryLightbox');
+      var lightboxImg = document.getElementById('galleryLightboxImg');
+      var lightboxCaption = document.getElementById('galleryLightboxCaption');
+      var closeLightboxBtn = document.getElementById('closeGalleryLightbox');
+      if (!openBtn || !modal) return;
+
+      function openGallery() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        var navLinks = document.getElementById('navLinks');
+        var menuToggle = document.getElementById('menuToggle');
+        if (navLinks) navLinks.classList.remove('open');
+        if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+        closeBtn.focus();
+      }
+
+      function closeGallery() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        openBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+
+      openBtn.addEventListener('click', openGallery);
+      closeBtn.addEventListener('click', closeGallery);
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal) closeGallery();
+      });
+
+      if (filters && grid) {
+        filters.addEventListener('click', function (event) {
+          var btn = event.target.closest('[data-gallery-filter]');
+          if (!btn) return;
+          var category = btn.getAttribute('data-gallery-filter');
+          filters.querySelectorAll('.gallery-filter-btn').forEach(function (other) {
+            other.classList.toggle('active', other === btn);
+          });
+          grid.querySelectorAll('.gallery-card').forEach(function (card) {
+            card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? '' : 'none';
+          });
+        });
+
+        grid.addEventListener('click', function (event) {
+          var card = event.target.closest('.gallery-card');
+          if (!card || !lightbox) return;
+          var img = card.querySelector('img');
+          if (!img) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxCaption.textContent = card.getAttribute('data-title') || img.alt;
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          closeLightboxBtn.focus();
+        });
+      }
+
+      if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        if (lightbox && lightbox.classList.contains('open')) {
+          closeLightbox();
+        } else if (modal.classList.contains('open')) {
+          closeGallery();
+        }
+      });
+    })();
+  </script>
+  <script src="bookings-drawer.js"></script>
+</body>
+</html>

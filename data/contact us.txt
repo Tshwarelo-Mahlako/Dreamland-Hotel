@@ -1,0 +1,6 @@
+{
+	"cell-number": "072-492 7020",
+	"email-address": "admin@dreamland.com"
+	"location": "Limpopo Province, Burgersfort"
+	"operating-hours": "24/7"
+}
